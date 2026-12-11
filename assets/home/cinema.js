@@ -88,7 +88,7 @@
   if (lidDir === 'm') { lidCv.width = 960; lidCv.height = 540; }
   const lidImgs = new Array(LIDN); let lidLoaded = false;
   let lidCur = 0, lidTarget = 0, lidDrawn = -1, lidRaf = 0;
-  const lidSrc = (i) => `assets/home/media/lid-real/${lidDir}/${String(i).padStart(3, '0')}.webp`;
+  const lidSrc = (i) => `assets/home/media/lid-real/${lidDir}/${String(i).padStart(3, '0')}.webp?v=15`;
   const lidDraw = (i) => {
     // أقرب صورة محمّلة للمطلوبة
     for (let d = 0; d < LIDN; d++) {
