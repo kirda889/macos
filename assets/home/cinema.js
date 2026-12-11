@@ -144,7 +144,7 @@
     const fp = vh - 44; floatBtn.classList.toggle('on-light', lights.some((s) => { const r = s.getBoundingClientRect(); return r.top <= fp && r.bottom > fp; }));
 
     if (!lidLoaded && pins.mini.getBoundingClientRect().top < vh * 2.5) lidLoad();
-    if (doVid && !doSrc && !RM && pins.curtain.getBoundingClientRect().top < vh * 1.5) { doSrc = true; doVid.src = `assets/home/media/do-${MOBILE.matches ? 960 : 1280}.mp4`; doVid.preload = 'auto'; doVid.load(); }
+    if (doVid && !doSrc && !RM && pins.curtain.getBoundingClientRect().top < vh * 1.5) { doSrc = true; doVid.src = `assets/home/media/do-${MOBILE.matches ? 960 : 1280}.mp4?v=2`; doVid.preload = 'auto'; doVid.load(); }
     if (RM) return;
 
     // 1 الهيرو: تعتيم power1.in حتى 0.75، والفيديو ينزاح
@@ -194,4 +194,24 @@
   frame();
 
   if (RM) { callouts.forEach((li) => li.classList.add('in')); miniFoot.classList.add('in'); lidCur = lidTarget = LIDN - 1; lidLoad(); lidImgs[LIDN - 1].addEventListener('load', () => lidDraw(LIDN - 1)); }
+  /* ---- فيديو HLS (سفاري/آيفون أصلي، وغيرها hls.js light) — 2026-12-11 ---- */
+  let hlsLib = null;
+  const loadHls = () => hlsLib || (hlsLib = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'assets/js/vendor/hls.light-1.7.5.min.js'; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); }));
+  const attach = (v) => {
+    if (v.dataset.ready) return Promise.resolve(); v.dataset.ready = '1';
+    const src = v.dataset.hls;
+    if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = src; return Promise.resolve(); }
+    return loadHls().then(() => { if (!window.Hls || !Hls.isSupported()) { v.src = src; return; } const h = new Hls({ capLevelToPlayerSize: true }); h.loadSource(src); h.attachMedia(v); });
+  };
+  const journeyVid = $('.journey-media video');
+  if (journeyVid) new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { attach(journeyVid); o.disconnect(); } }, { rootMargin: '600px 0px' }).observe(journeyVid);
+  const player = $('[data-player]'); const freeBtn = $('[data-free]');
+  if (player && freeBtn) {
+    const pv = $('video', player);
+    freeBtn.addEventListener('click', () => { if (player.showModal) player.showModal(); else player.setAttribute('open', ''); attach(pv).then(() => pv.play().catch(() => {})); });
+    const close = () => { pv.pause(); if (player.close) player.close(); else player.removeAttribute('open'); };
+    $('[data-player-close]', player).addEventListener('click', close);
+    player.addEventListener('click', (e) => { if (e.target === player) close(); });
+    player.addEventListener('close', () => pv.pause());
+  }
 })();

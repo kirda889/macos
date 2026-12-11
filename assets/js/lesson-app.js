@@ -311,4 +311,40 @@
       ok.focus();
     });
   }
+  /* ---- فيديو HLS عام (مقدمة صفحة الدورة) — 2026-12-11 ---- */
+  document.querySelectorAll('video[data-hls]').forEach(function (v) {
+    var ready = false;
+    var go = function () {
+      if (ready) return; ready = true;
+      if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = v.dataset.hls; return; }
+      var start = function () { if (window.Hls && Hls.isSupported()) { var h = new Hls({ capLevelToPlayerSize: true, startLevel: -1 }); h.loadSource(v.dataset.hls); h.attachMedia(v); } else { v.src = v.dataset.hls; } };
+      if (window.Hls) return start();
+      var sc = document.createElement('script'); sc.src = 'assets/js/vendor/hls.light-1.7.5.min.js'; sc.onload = start; document.head.appendChild(sc);
+    };
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { go(); o.disconnect(); } }, { rootMargin: '400px 0px' }).observe(v);
+    else go();
+    v.addEventListener('play', go);
+  });
+
+  /* ---- لوحتك: بطاقة «كمّل» تتبع تقدّم الطالب الفعلي وصورة الدرس المصغرة ---- */
+  var resume = document.querySelector('[data-resume-img]');
+  if (resume) {
+    var dn = {}; try { dn = JSON.parse(localStorage.getItem('mac-course-done') || '{}'); } catch (e) {}
+    var cnt = LESSONS.filter(function (x) { return dn[x.id]; }).length;
+    if (cnt > 0) {
+      var ORD = ['الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس', 'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر', 'الحادي عشر', 'الثاني عشر', 'الثالث عشر', 'الرابع عشر'];
+      var ni = LESSONS.findIndex(function (x) { return !dn[x.id]; }); if (ni < 0) ni = LESSONS.length - 1;
+      var NL = LESSONS[ni], href = 'lesson.html?n=' + (ni + 1);
+      resume.src = 'assets/img/real/lesson-' + NL.id + '-960.jpg';
+      document.querySelectorAll('a[href="lesson.html?n=6"]').forEach(function (a) { a.href = href; });
+      var cardLink = resume.closest('a'); if (cardLink) cardLink.setAttribute('aria-label', 'كمّل الدرس: ' + NL.t);
+      var mk = document.querySelector('.dash-head .mark'); if (mk) mk.textContent = ORD[ni];
+      var ct = document.getElementById('cont-title'); if (ct) ct.textContent = NL.t;
+      var kk = document.querySelector('.continue .body .kicker'); if (kk) kk.textContent = 'القسم ' + NL.s + ' · ' + SECTIONS[NL.s - 1];
+      var st = document.querySelectorAll('.stats .stat b'); var left = LESSONS.filter(function (x) { return !dn[x.id]; });
+      if (st.length === 3) { st[0].textContent = cnt; st[1].textContent = left.length; st[2].textContent = Math.round(left.reduce(function (a, x) { return a + x.d; }, 0) / 60); }
+      var mc = document.querySelector('.my-course p'); if (mc) mc.textContent = cnt + ' من ' + LESSONS.length + ' · الدرس الجاي: ' + NL.t;
+      var pb = document.querySelector('.continue .progress'); if (pb) { pb.setAttribute('aria-valuenow', cnt); pb.setAttribute('aria-valuetext', cnt + ' من ' + LESSONS.length + ' درس'); pb.querySelector('i').style.width = (cnt / LESSONS.length * 100).toFixed(1) + '%'; var pm = pb.nextElementSibling; if (pm) pm.textContent = 'خلّصت ' + cnt + ' من ' + LESSONS.length + ' درس في «احترف نظام الماك»'; }
+    }
+  }
 })();

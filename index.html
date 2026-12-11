@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="preload" href="assets/home/media/apple/hero.webp" as="image" media="(min-width: 768px)">
 <link rel="preload" href="assets/home/media/apple/hero-m.webp" as="image" media="(max-width: 767px)">
-<link rel="stylesheet" href="assets/home/cinema.css?v=15">
+<link rel="stylesheet" href="assets/home/cinema.css?v=16">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -57,15 +57,27 @@
   </section>
 
   <!-- 2 الأرقام: تركب فوق الهيرو، تكبر من 0.92 والأرقام تتخربط وتستقر -->
-  <section class="facts" aria-label="الدورة بالأرقام">
+  <section class="facts" data-light aria-label="الدورة بالأرقام">
+    <picture class="facts-bg" aria-hidden="true"><source media="(max-width: 767px)" srcset="assets/home/img/facts-1200.webp"><img src="assets/home/img/facts-2400.webp" width="2400" height="1350" alt="" loading="lazy" decoding="async"></picture>
     <div class="wrap facts-grid">
-      <div data-rise><b class="num" data-scramble>15</b><span>درس قصير</span></div>
-      <div data-rise style="--i:1"><b class="num" data-scramble>93</b><span>دقيقة للدورة كاملة</span></div>
+      <div data-rise><b class="num" data-scramble>14</b><span>درس قصير</span></div>
+      <div data-rise style="--i:1"><b class="num" data-scramble>87</b><span>دقيقة للدورة كاملة</span></div>
       <div data-rise style="--i:2"><b class="num" data-scramble>6</b><span>دقائق متوسط الدرس</span></div>
-      <div data-rise style="--i:3"><b class="num" data-scramble>9</b><span>أقسام من الأساسيات للمتقدم</span></div>
+      <div data-rise style="--i:3"><b class="num" data-scramble>8</b><span>أقسام من الأساسيات للمتقدم</span></div>
     </div>
   </section>
   </div>
+
+  <!-- 2.5 مقدمة بسيطة: فيديو تيتشبل بجودته الكاملة -->
+  <section class="section journey" id="journey" aria-labelledby="journey-title">
+    <div class="wrap">
+      <h2 class="h2" id="journey-title" data-words>مقدمة بسيطة</h2>
+      <p class="lede journey-sub" data-rise>بعض ما يمكن ان تتعرف عليه في هذي الرحلة ..</p>
+      <figure class="journey-media" data-rise style="--i:1">
+        <video controls playsinline preload="none" width="1920" height="1080" poster="https://macos-videos.yousefalshamrani.workers.dev/journey/poster-2400.jpg" data-hls="https://macos-videos.yousefalshamrani.workers.dev/journey/r1/master.m3u8" aria-labelledby="journey-title"></video>
+      </figure>
+    </div>
+  </section>
 
   <!-- 3 الدرس المجاني: ماك مثبّت وشاشته تتقدم مع التمرير -->
   <section class="pin mini" id="mini" data-pin="mini" aria-labelledby="mini-title">
@@ -79,7 +91,7 @@
       </div>
       <div class="mini-foot" data-mini-foot>
         <p class="muted"><span class="num">5:20</span> · من فتح الصندوق إلى أول تشغيل، خطوة بخطوة وبالعربي.</p>
-        <a class="btn btn-ghost" href="#mini">شاهد الدرس كامل</a>
+        <button class="btn btn-ghost" type="button" data-free>شاهد الدرس كامل</button>
       </div>
     </div>
   </section>
@@ -96,7 +108,7 @@
       </article>
       <article class="panel" style="--bg:#101317">
         <div class="panel-word">تطبّق</div>
-        <video class="panel-img" data-do width="1280" height="720" muted playsinline preload="none" poster="assets/home/img/do.webp" aria-label="متعلم يطبّق على لابتوبه وهو يمنتج فيديو"></video>
+        <video class="panel-img" data-do width="1280" height="720" muted playsinline preload="none" poster="assets/home/img/do.webp?v=2" aria-label="متعلم يطبّق على لابتوبه وهو يمنتج فيديو"></video>
         <p class="panel-text">مع كل درس مهمة صغيرة تسويها على جهازك قبل ما تكمل.</p>
       </article>
       <article class="panel" style="--bg:#161B21">
@@ -132,12 +144,28 @@
       <div class="course-grid">
         <a class="course live" href="course.html" data-rise>
           <img src="assets/home/img/course-card-800.jpg" width="800" height="447" loading="lazy" alt="يوسف الشمراني يحمل ماك بوك إير">
-          <div><span class="num n">01</span><h3>احترف نظام الماك</h3><p>للمبتدئ والمتوسط، ولمن انتقل من ويندوز.</p><span class="tag">متاحة الآن · 15 درس</span></div>
+          <div><span class="num n">01</span><h3>احترف نظام الماك</h3><p>للمبتدئ والمتوسط، ولمن انتقل من ويندوز.</p><span class="tag">متاحة الآن · 14 درس</span></div>
         </a>
         <div class="course" data-rise style="--i:1">
           <img src="assets/home/img/fcp-card-800.jpg" width="800" height="500" loading="lazy" alt="يوسف الشمراني على مكتبه وأمامه شاشة دورة فاينال كت برو">
           <div><span class="num n">02</span><h3>فاينال كت برو</h3><p>مونتاج يوصلك لفيديو جاهز: من المدخل إلى الصوت والألوان وصورة داخل صورة.</p><span class="tag soon">قريباً</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6.5 آراء المتدربين: من تعليقاتهم داخل الدورة كما كتبوها -->
+  <section class="section quotes" aria-labelledby="quotes-title">
+    <div class="wrap">
+      <p class="kicker" data-rise>من تعليقات المتدربين داخل الدورة</p>
+      <h2 class="h2" id="quotes-title" data-words>وش قالوا عن الدورة</h2>
+      <div class="quote-grid">
+        <figure class="quote" data-rise style="--i:0"><blockquote>دايما شرحك مختصر ومفيد ابدعت بالسرد</blockquote><figcaption>يوسف د.</figcaption></figure>
+        <figure class="quote" data-rise style="--i:1"><blockquote>شكراً لك شرحك رائع وانت متمكن وانا ممتن لك</blockquote><figcaption>مشعل س.</figcaption></figure>
+        <figure class="quote" data-rise style="--i:2"><blockquote>مننون لك يوسف، ومتابع لك بقناتك باليوتيوب، وادام الله عليك أسلوبك وسلاسة شرحك وقبولك على الشاشة</blockquote><figcaption>متدرب في الدورة</figcaption></figure>
+        <figure class="quote" data-rise style="--i:0"><blockquote>يعطيك العافيه اخوي يوسف شرح مبسط وجميل</blockquote><figcaption>زياد</figcaption></figure>
+        <figure class="quote" data-rise style="--i:1"><blockquote>شكرا جزيلا اخيرا ضبط و اقدر اكتب بسرعه الله يعطيك العافيه الف الف الف شكر</blockquote><figcaption>متدرب في الدورة</figcaption></figure>
+        <figure class="quote" data-rise style="--i:2"><blockquote>شكراً الك على مهارتك</blockquote><figcaption>حسن ش.</figcaption></figure>
       </div>
     </div>
   </section>
@@ -151,7 +179,7 @@
       <div class="trainer-copy">
         <p class="kicker" data-rise>مين بيشرح لك؟</p>
         <h2 class="h2" id="teacher-title" data-words>يوسف الشمراني</h2>
-        <p class="lede" data-rise style="--i:1">خبير في نظام تشغيل ماكنتوش، والماك جهاز شغلي اليومي. في هالدورة أعطيك الطريقة اللي أمشي عليها أنا: جهاز مرتّب من أول يوم، واختصارات توفّر وقتك، ونسخة احتياطية تريّح بالك.</p>
+        <p class="lede" data-rise style="--i:1">خبير في نظام تشغيل ماكنتوش، والماك جهاز شغلي اليومي. في هالدورة أعطيك الطريقة اللي أمشي عليها أنا: جهاز مرتّب من أول يوم، واختصارات توفّر وقتك.</p>
         <ul class="trainer-points">
           <li data-rise style="--i:2">شرح بالعربي، بهدوء، وبدون مصطلحات ما تحتاجها.</li>
           <li data-rise style="--i:3">دروس قصيرة، كل درس يخلص بشي تسويه على جهازك.</li>
@@ -161,13 +189,24 @@
     </div>
   </section>
 
+  <!-- 7.5 الضمان الذهبي: ملصق -->
+  <section class="section guarantee" aria-labelledby="guarantee-title">
+    <div class="wrap guarantee-row">
+      <div class="seal" data-rise aria-hidden="true"><div class="seal-in"><span class="seal-top">ضمان</span><b>الذهبي</b><span class="seal-days"><span class="num">7</span> أيام</span></div></div>
+      <div class="guarantee-copy" data-rise style="--i:1">
+        <h2 class="h2" id="guarantee-title">الضمان الذهبي</h2>
+        <p class="lede">استرجع فلوسك خلال <span class="nw">7 أيام</span> إذا ما فادتك الدورة.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 8 الأسئلة: فاتح هادي -->
   <section class="section light faq" id="faq" data-light aria-labelledby="faq-title">
     <div class="wrap narrow">
       <h2 class="h2" id="faq-title" data-words>أسئلة قبل ما تبدأ</h2>
       <details data-rise><summary>مناسبة لو ما أعرف شي في الماك؟<i aria-hidden="true"></i></summary><p>إيه. الدورة تبدأ من فتح الصندوق وأول تشغيل، وتمشي معك للمتقدم خطوة خطوة.</p></details>
-      <details data-rise style="--i:1"><summary>كم أحتاج وقت عشان أخلّصها؟<i aria-hidden="true"></i></summary><p>الدورة كاملة 93 دقيقة، ومتوسط الدرس 6 دقائق. تقدر تخلّصها في جلسة وحدة، أو درس كل يوم.</p></details>
-      <details data-rise style="--i:2"><summary>كيف أدفع؟<i aria-hidden="true"></i></summary><p>مدى، و<bdi>Apple Pay</bdi>، والبطاقات الائتمانية. تدفع مرة وحدة، والدورة تبقى لك.</p></details>
+      <details data-rise style="--i:1"><summary>كم أحتاج وقت عشان أخلّصها؟<i aria-hidden="true"></i></summary><p>الدورة كاملة 87 دقيقة، ومتوسط الدرس 6 دقائق.</p></details>
+      <details data-rise style="--i:2"><summary>كيف أدفع؟<i aria-hidden="true"></i></summary><p>مدى، و<bdi>Apple Pay</bdi>، والبطاقات الائتمانية.</p></details>
       <details data-rise style="--i:3"><summary>وإذا ما ناسبتني؟<i aria-hidden="true"></i></summary><p>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</p></details>
     </div>
   </section>
@@ -176,11 +215,16 @@
   <section class="section light final" data-light data-final aria-labelledby="final-title">
     <div class="wrap narrow center">
       <h2 class="display-sm" id="final-title" data-words>ابدأ من الدرس الأول اليوم.</h2>
-      <p class="muted" data-rise>15 درس، و93 دقيقة.</p>
+      <p class="muted" data-rise>14 درس، و87 دقيقة.</p>
       <a class="btn" href="course.html" data-rise style="--i:1">ابدأ الدورة · 99 ر.س</a>
     </div>
   </section>
 </main>
+
+<dialog class="player" data-player aria-label="درس مجاني: إعداد ماك جديد من الصفر">
+  <button class="player-x" type="button" data-player-close aria-label="إغلاق الفيديو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <video controls playsinline preload="none" width="1920" height="1080" data-hls="https://macos-videos.yousefalshamrani.workers.dev/free/r1/master.m3u8"></video>
+</dialog>
 
 <footer class="foot light" data-light>
   <div class="wrap foot-row">
@@ -191,6 +235,6 @@
 </footer>
 
 <a class="float-cta" href="course.html" data-float>ابدأ الدورة · <span class="num">99</span> ر.س</a>
-<script src="assets/home/cinema.js?v=15" defer></script>
+<script src="assets/home/cinema.js?v=16" defer></script>
 </body>
 </html>

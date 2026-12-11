@@ -10,7 +10,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 <link rel="preload" href="assets/fonts/Beiruti-200-arabic-92e9c9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic-6fbb1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=c2ab128dc4">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-allow-scroll>
@@ -39,12 +39,13 @@
   <aside class="card co-summary" aria-labelledby="sum-title">
     <h2 class="h3" id="sum-title">طلبك</h2>
     <div class="co-item">
-      <img src="assets/img/air-top-480.jpg" width="480" height="358" alt="" loading="lazy">
-      <div><b>احترف نظام الماك</b><p class="muted" style="font-size: var(--fs-small)">15 درس · 93 دقيقة</p></div>
+      <img src="assets/img/real/course-card-480.jpg" width="480" height="358" alt="" loading="lazy">
+      <div><b>احترف نظام الماك</b><p class="muted" style="font-size: var(--fs-small)">14 درس · 87 دقيقة</p></div>
     </div>
-    <p class="co-line"><span>سعر الدورة</span><span class="num">190 ر.س</span></p>
-    <p class="co-total"><span>الإجمالي</span><b class="num">190 ر.س</b></p>
-    <p class="refund muted" style="display:flex; gap: var(--s-2); font-size: var(--fs-small)"><svg aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:3px;color:var(--ok)"><use href="#i-shield"/></svg>تدفع مرة وحدة. تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</p>
+    <p class="co-line"><span>سعر الدورة</span><span class="num">99 ر.س</span></p>
+    <p class="co-line co-disc" data-disc-line hidden><span>خصم <bdi data-disc-code></bdi></span><span class="num" data-disc-amt></span></p>
+    <p class="co-total"><span>الإجمالي</span><b class="num" data-total>99 ر.س</b></p>
+    <p class="refund muted" style="display:flex; gap: var(--s-2); font-size: var(--fs-small)"><svg aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:3px;color:var(--ok)"><use href="#i-shield"/></svg>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</p>
   </aside>
 
   <div>
@@ -62,6 +63,15 @@
           <p class="hint" id="email-hint">تدخل فيه كل مرة برابط يوصلك، بدون كلمة مرور.</p>
         </div>
       </fieldset>
+
+      <div class="field">
+        <label for="promo">رمز الخصم <span class="muted" style="font-weight:400">(اختياري)</span></label>
+        <div class="promo-row">
+          <input class="input" id="promo" name="promo" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="promo-msg">
+          <button class="btn btn-ghost" type="button" data-promo-apply>طبّق</button>
+        </div>
+        <p class="hint" id="promo-msg" aria-live="polite"></p>
+      </div>
 
       <fieldset class="fieldset">
         <legend>طريقة الدفع</legend>
@@ -83,7 +93,7 @@
         </div>
       </fieldset>
 
-      <button class="btn btn-primary btn-block" type="submit"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-pay-label>ادفع 190 ر.س</span></button>
+      <button class="btn btn-primary btn-block" type="submit"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-pay-label>ادفع 99 ر.س</span></button>
       <p class="consent">بالدفع أنت توافق على <a href="#terms">الشروط</a> و<a href="course.html#refund">سياسة الاسترجاع</a>.</p>
     </form>
 
@@ -96,6 +106,6 @@
   </div>
 </main>
 
-<script src="assets/js/app.js" defer></script>
+<script src="assets/js/app.js?v=ddce9d5c61" defer></script>
 </body>
 </html>
