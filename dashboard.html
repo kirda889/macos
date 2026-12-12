@@ -10,7 +10,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 <link rel="preload" href="assets/fonts/Beiruti-200-arabic-92e9c9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic-6fbb1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=c2ab128dc4">
+<link rel="stylesheet" href="assets/css/site.css?v=8f64bf7d58">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-allow-scroll>
@@ -40,6 +40,24 @@
   <nav class="menu-sheet" id="menu-sheet" aria-label="القائمة"><a href="index.html">الرئيسية</a><a href="course.html">دورة الماك</a><a href="index.html#mini">جرّب درس</a><a href="dashboard.html">دخول الطلاب</a></nav>
 </header>
 <main id="main" class="wrap">
+  <section class="card auth-card" data-auth-out aria-labelledby="login-title">
+    <h1 class="h2" id="login-title">دخول الطلاب</h1>
+    <form id="login" class="form" novalidate>
+      <div class="field">
+        <label for="l-email">البريد الإلكتروني</label>
+        <input class="input" id="l-email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="username" autocapitalize="off" spellcheck="false" required>
+      </div>
+      <div class="field">
+        <label for="l-pass">كلمة المرور</label>
+        <input class="input" id="l-pass" name="password" type="password" dir="ltr" autocomplete="current-password" required>
+      </div>
+      <button class="btn btn-primary btn-block" type="submit">ادخل</button>
+      <p class="hint" data-login-msg aria-live="polite"></p>
+    </form>
+    <p class="muted auth-alt">ما اشتركت للحين؟ <a class="link" href="checkout.html">اشترك · 99 ر.س</a></p>
+    <p class="muted auth-alt">نسيت كلمة المرور؟ <a class="link" href="https://wa.me/966557774992?text=%D9%86%D8%B3%D9%8A%D8%AA%20%D9%83%D9%84%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D8%B1%D9%88%D8%B1%20%D9%84%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%83" target="_blank" rel="noopener">كلّم يوسف على الواتساب</a></p>
+  </section>
+  <div data-auth-in hidden>
   <header class="dash-head">
     <p class="kicker">أهلاً بك من جديد</p>
     <h1 class="h1" data-words>وقفت عند الدرس <span class="mark">السادس</span>. نكمل؟</h1>
@@ -79,9 +97,8 @@
         <button class="toggle-btn" type="button" data-toggle aria-pressed="false" data-on="بنبلغك" data-off="بلّغني">بلّغني</button>
       </div>
       <div class="acct" style="margin-top: var(--s-5)">
-        <a class="link" href="#invoices">فواتيري</a>
-        <a class="link" href="#settings">الإعدادات</a>
-        <a class="link" href="index.html">تسجيل الخروج</a>
+        <span class="muted" data-sub-end></span>
+        <button class="link" type="button" data-logout>تسجيل الخروج</button>
       </div>
     </section>
 
@@ -99,20 +116,21 @@
       </ol>
     </section>
   </div>
+  </div>
 </main>
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div>
       <a class="brand" href="index.html">يوسف الشمراني</a>
       <p>دورات عربية عملية في نظام الماك وفاينال كت.</p>
-      <p><span class="todo">بيانات التوثيق التجاري ورقم وثيقة العمل الحر تُضاف هنا</span></p>
+      <p>وثيقة العمل الحر: <bdi class="num">FL-348889843</bdi></p>
     </div>
     <div class="foot-links" aria-label="روابط">
-      <a href="course.html">دورة الماك</a><a href="dashboard.html">دخول الطلاب</a><a href="#terms">الشروط</a><a href="#privacy">الخصوصية</a><a href="course.html#refund">الاسترجاع</a><a href="#contact">تواصل معي</a>
+      <a href="course.html">دورة الماك</a><a href="dashboard.html">دخول الطلاب</a><a href="course.html#refund">الاسترجاع</a><a href="https://wa.me/966557774992?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%83" target="_blank" rel="noopener">تواصل معي</a>
     </div>
     <p>© 2026 يوسف الشمراني</p>
   </div>
 </footer>
-<script src="assets/js/app.js?v=6287dbff0d" defer></script>
+<script src="assets/js/app.js?v=0d3ad010b9" defer></script>
 </body>
 </html>

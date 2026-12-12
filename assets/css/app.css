@@ -501,3 +501,40 @@ img.avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; b
 }
 main#main { overflow-x: clip; }
 [data-theme="dark"] .hint.bad { color: #FF8A80; }
+
+/* ---- الدفع الحقيقي والدخول وقفل الدروس (2026-12-12) ---- */
+.refund { display: flex; gap: var(--s-2); align-items: flex-start; font-size: var(--fs-small); }
+.refund svg { flex: none; width: 20px; height: 20px; margin-top: 3px; }
+.co-title { margin-bottom: var(--s-4); }
+.co-mini { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-3); padding: var(--s-3) var(--s-4); border: 1.5px solid var(--line); border-radius: var(--r-2); background: var(--surface); margin-bottom: var(--s-5); font-size: .95rem; }
+.co-mini b { font: 800 1.35rem/1 var(--font-h); }
+.co-main .form { display: grid; gap: var(--s-4); }
+.promo-box .promo-toggle { min-height: 40px; font-size: .95rem; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font-family: inherit; }
+.promo-box .field { margin-top: var(--s-2); }
+.pay-box { border-top: 1px solid var(--line); padding-top: var(--s-4); min-height: 120px; }
+.pay-box .pay-wait { color: var(--muted); }
+div#mysr { font-family: var(--font-b); }
+div#mysr .bg-primary { background-color: var(--accent) !important; color: var(--on-accent) !important; font-weight: 700; }
+div#mysr .text-primary-400 { color: var(--ink) !important; }
+.consent { font-size: var(--fs-small); color: var(--muted); }
+.hint .link { min-height: 0; display: inline; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; text-decoration: underline; }
+@media (min-width: 900px) { .co-mini { display: none; } }
+@media (max-width: 899px) { .co-grid > .co-summary { order: 2; } }
+
+.player.locked video { filter: blur(6px) brightness(.5); }
+.player.locked .big-play, .player.locked .controls { display: none; }
+.lock-over { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: var(--s-3); padding: var(--s-5); text-align: center; color: #fff; background: rgba(8, 10, 16, .35); }
+.lock-over svg { width: 30px; height: 30px; }
+.lock-over .h3 { color: #fff; }
+.lock-over p { max-width: 34ch; opacity: .85; font-size: .95rem; }
+.lock-over .link { color: #fff; min-height: 36px; }
+@media (max-width: 560px) { .lock-over { gap: var(--s-2); padding: var(--s-3); } .lock-over p { display: none; } .lock-over .h3 { font-size: 1.05rem; } .lock-over svg { width: 22px; height: 22px; } .lock-over .btn { min-height: 42px; padding-block: 8px; } }
+.buy-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3); padding: var(--s-4); border: 1.5px solid var(--line); border-radius: var(--r-2); background: var(--surface); margin-block: var(--s-4); }
+.buy-strip p { flex: 1 1 260px; }
+.outline a.is-locked { opacity: .7; }
+
+.auth-card { max-width: 460px; margin: var(--s-7) auto; padding: var(--s-6) var(--s-5); display: grid; gap: var(--s-4); }
+.auth-card .form { display: grid; gap: var(--s-4); }
+.auth-alt { font-size: .95rem; }
+.auth-alt .link { min-height: 0; }
+.acct .link { background: none; border: 0; padding: 0; cursor: pointer; font: inherit; color: inherit; text-decoration: underline; }

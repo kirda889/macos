@@ -10,7 +10,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
 <link rel="preload" href="assets/fonts/Beiruti-200-arabic-92e9c9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic-6fbb1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=c2ab128dc4">
+<link rel="stylesheet" href="assets/css/site.css?v=8f64bf7d58">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-allow-scroll>
@@ -34,78 +34,55 @@
   <span class="secure"><svg><use href="#i-lock"/></svg>دفع آمن</span>
   <button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="التبديل للوضع الليلي"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
 </div></header>
-<p class="demo-banner" role="note">نموذج تصميم فقط: هذي الصفحة ما ترسل أي بيانات، وما فيها دفع حقيقي.</p>
 <main id="main" class="wrap co-grid">
   <aside class="card co-summary" aria-labelledby="sum-title">
     <h2 class="h3" id="sum-title">طلبك</h2>
     <div class="co-item">
       <img src="assets/img/real/course-card-480.jpg" width="480" height="358" alt="" loading="lazy">
-      <div><b>احترف نظام الماك</b><p class="muted" style="font-size: var(--fs-small)">14 درس · 87 دقيقة</p></div>
+      <div><b>احترف نظام الماك</b><p class="muted" style="font-size: var(--fs-small)">14 درس · 87 دقيقة · اشتراك 3 أشهر</p></div>
     </div>
     <p class="co-line"><span>سعر الدورة</span><span class="num">99 ر.س</span></p>
     <p class="co-line co-disc" data-disc-line hidden><span>خصم <bdi data-disc-code></bdi></span><span class="num" data-disc-amt></span></p>
     <p class="co-total"><span>الإجمالي</span><b class="num" data-total>99 ر.س</b></p>
-    <p class="refund muted" style="display:flex; gap: var(--s-2); font-size: var(--fs-small)"><svg aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:3px;color:var(--ok)"><use href="#i-shield"/></svg>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</p>
+    <p class="refund muted"><svg aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:3px;color:var(--ok)"><use href="#i-shield"/></svg><span>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</span></p>
   </aside>
 
-  <div>
-    <h1 class="h1" style="margin-bottom: var(--s-5)">خطوة وحدة وتبدأ.</h1>
-    <form id="checkout" class="form" novalidate>
-      <fieldset class="fieldset">
-        <legend>بياناتك <span>نرسل لك رابط الدخول على بريدك</span></legend>
-        <div class="field">
-          <label for="name">الاسم</label>
-          <input class="input" id="name" name="name" autocomplete="name">
-        </div>
-        <div class="field">
-          <label for="email">البريد الإلكتروني</label>
-          <input class="input" id="email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" required aria-describedby="email-hint">
-          <p class="hint" id="email-hint">تدخل فيه كل مرة برابط يوصلك، بدون كلمة مرور.</p>
-        </div>
-      </fieldset>
+  <div class="co-main">
+    <h1 class="h1 co-title" data-co-title>خطوة وحدة وتبدأ.</h1>
+    <p class="co-mini" aria-hidden="true"><span>احترف نظام الماك · 3 أشهر</span><b class="num" data-total>99 ر.س</b></p>
 
+    <form id="checkout" class="form" novalidate>
       <div class="field">
-        <label for="promo">رمز الخصم <span class="muted" style="font-weight:400">(اختياري)</span></label>
-        <div class="promo-row">
-          <input class="input" id="promo" name="promo" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="promo-msg">
-          <button class="btn btn-ghost" type="button" data-promo-apply>طبّق</button>
-        </div>
-        <p class="hint" id="promo-msg" aria-live="polite"></p>
+        <label for="email">بريدك الإلكتروني</label>
+        <input class="input" id="email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="email-hint">
+        <p class="hint" id="email-hint" aria-live="polite">تدخل فيه لدروسك. بعد الدفع تختار كلمة المرور.</p>
       </div>
 
-      <fieldset class="fieldset">
-        <legend>طريقة الدفع</legend>
-        <div class="methods">
-          <label class="method-opt"><input type="radio" name="method" value="mada" checked><span class="mt">مدى</span><span class="ms">بطاقة الصراف</span></label>
-          <label class="method-opt"><input type="radio" name="method" value="applepay"><span class="mt"><bdi>Apple Pay</bdi></span><span class="ms">من الآيفون أو الماك</span></label>
-          <label class="method-opt"><input type="radio" name="method" value="card"><span class="mt">بطاقة ائتمانية</span><span class="ms">فيزا · ماستركارد</span></label>
-        </div>
-        <div id="card-fields" class="fieldset" style="margin-top: var(--s-2)">
-          <div class="field">
-            <label for="cc">رقم البطاقة</label>
-            <input class="input" id="cc" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="0000 0000 0000 0000" disabled>
+      <div class="promo-box">
+        <button class="link promo-toggle" type="button" data-promo-toggle aria-expanded="false" aria-controls="promo-wrap">عندك رمز خصم؟</button>
+        <div class="field" id="promo-wrap" hidden>
+          <label for="promo" class="sr-only">رمز الخصم</label>
+          <div class="promo-row">
+            <input class="input" id="promo" name="promo" dir="ltr" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="الرمز" aria-describedby="promo-msg">
+            <button class="btn btn-ghost" type="button" data-promo-apply>طبّق</button>
           </div>
-          <div class="row2">
-            <div class="field"><label for="exp">تاريخ الانتهاء</label><input class="input" id="exp" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="01 / 28" disabled></div>
-            <div class="field"><label for="cvc">رمز التحقق</label><input class="input" id="cvc" dir="ltr" inputmode="numeric" autocomplete="off" placeholder="123" disabled></div>
-          </div>
-          <p class="hint">في الموقع الحقيقي تنعرض هنا خانات بوابة الدفع «ميسّر» نفسها، وبيانات البطاقة ما تمر على موقعنا.</p>
+          <p class="hint" id="promo-msg" aria-live="polite"></p>
         </div>
-      </fieldset>
+      </div>
 
-      <button class="btn btn-primary btn-block" type="submit"><svg aria-hidden="true"><use href="#i-lock"/></svg><span data-pay-label>ادفع 99 ر.س</span></button>
-      <p class="consent">بالدفع أنت توافق على <a href="#terms">الشروط</a> و<a href="course.html#refund">سياسة الاسترجاع</a>.</p>
+      <div class="pay-box" aria-label="الدفع">
+        <div id="mysr" class="mysr-form" data-pay-mount></div>
+        <p class="hint pay-wait" data-pay-wait>نجهّز لك الدفع…</p>
+        <p class="hint pay-off" data-pay-off hidden>الدفع الإلكتروني يفتح قريباً. تقدر تشترك الحين مباشرة مع يوسف: <a class="link" href="https://wa.me/966557774992?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%83" target="_blank" rel="noopener">واتساب</a></p>
+      </div>
+      <p class="consent">آبل باي ومدى وفيزا وماستركارد عبر بوابة «ميسّر»، وبيانات البطاقة ما تمر على موقعنا. السعر نفسه بأي طريقة. <a href="course.html#refund">سياسة الاسترجاع</a>.</p>
     </form>
 
-    <section id="co-success" class="card co-success" hidden tabindex="-1" aria-live="polite">
-      <span class="tick" aria-hidden="true"><svg><use href="#i-check"/></svg></span>
-      <h2 class="h2">مبروك، الدورة صارت لك.</h2>
-      <p class="muted">أرسلنا رابط الدخول إلى <bdi data-email></bdi>. تقدر تبدأ الحين من هنا:</p>
-      <a class="btn btn-primary" href="dashboard.html">ادخل لوحتك وابدأ الدرس الأول</a>
-    </section>
+    <section id="co-result" class="card co-success" hidden tabindex="-1" aria-live="polite"></section>
   </div>
 </main>
+<template id="t-tick"><svg><use href="#i-check"/></svg></template>
 
-<script src="assets/js/app.js?v=6287dbff0d" defer></script>
+<script src="assets/js/app.js?v=0d3ad010b9" defer></script>
 </body>
 </html>
