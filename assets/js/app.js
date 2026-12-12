@@ -345,7 +345,9 @@
     new MutationObserver(tuneAP).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
     var showOff = function () { wait.hidden = true; off.hidden = false; mount.hidden = true; };
     var render = function () {
-      gid = uuid(); mount.innerHTML = ''; mount.id = 'mysr';
+      // ميسّر ما يقبل يترسم مرتين في نفس العنصر (بعد الخصم كانت طرق الدفع تختفي): عنصر جديد كل مرة
+      gid = uuid(); var fresh = document.createElement('div'); fresh.setAttribute('data-pay-mount', ''); fresh.className = mount.className;
+      mount.removeAttribute('id'); mount.replaceWith(fresh); mount = fresh; mount.id = 'mysr'; mount.hidden = false; off.hidden = true;
       loadMoy().then(function (ok) {
         if (!ok || !window.Moyasar) return showOff();
         wait.hidden = true;
