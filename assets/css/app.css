@@ -514,8 +514,12 @@ main#main { overflow-x: clip; }
 .pay-box { border-top: 1px solid var(--line); padding-top: var(--s-4); min-height: 120px; }
 .pay-box .pay-wait { color: var(--muted); }
 div#mysr { font-family: var(--font-b); }
-div#mysr .bg-primary { background-color: var(--accent) !important; color: var(--on-accent) !important; font-weight: 700; }
-div#mysr .text-primary-400 { color: var(--ink) !important; }
+/* ألوان نموذج ميسّر على ألوان الموقع (فاتح وداكن) */
+div#mysr label, div#mysr legend { color: var(--ink) !important; }
+div#mysr .text-neutral-800\/90 { color: var(--muted) !important; }
+div#mysr button.w-full { background-color: var(--accent) !important; color: var(--on-accent) !important; font-weight: 700; }
+div#mysr button.w-full * { color: inherit !important; }
+div#mysr button.w-full:disabled { opacity: .55; }
 .consent { font-size: var(--fs-small); color: var(--muted); }
 .hint .link { min-height: 0; display: inline; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; font: inherit; text-decoration: underline; }
 @media (min-width: 900px) { .co-mini { display: none; } }
