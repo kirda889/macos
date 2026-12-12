@@ -39,25 +39,19 @@
     <h2 class="h3" id="sum-title">طلبك</h2>
     <div class="co-item">
       <img src="assets/img/real/course-card-480.jpg" width="480" height="358" alt="" loading="lazy">
-      <div><b>احترف نظام الماك</b><p class="muted" style="font-size: var(--fs-small)">14 درس · 87 دقيقة · اشتراك 3 أشهر</p></div>
+      <div><b>احترف نظام الماك</b><p class="muted" style="font-size: var(--fs-small)">14 درس · 87 دقيقة</p></div>
     </div>
     <p class="co-line"><span>سعر الدورة</span><span class="num">99 ر.س</span></p>
     <p class="co-line co-disc" data-disc-line hidden><span>خصم <bdi data-disc-code></bdi></span><span class="num" data-disc-amt></span></p>
     <p class="co-total"><span>الإجمالي</span><b class="num" data-total>99 ر.س</b></p>
-    <p class="refund muted"><svg aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:3px;color:var(--ok)"><use href="#i-shield"/></svg><span>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</span></p>
+    <p class="refund muted" data-refund><svg aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:3px;color:var(--ok)"><use href="#i-shield"/></svg><span>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</span></p>
   </aside>
 
   <div class="co-main">
     <h1 class="h1 co-title" data-co-title>خطوة وحدة وتبدأ.</h1>
-    <p class="co-mini" aria-hidden="true"><span>احترف نظام الماك · 3 أشهر</span><b class="num" data-total>99 ر.س</b></p>
+    <p class="co-mini" aria-hidden="true"><span>احترف نظام الماك</span><b class="num" data-total>99 ر.س</b></p>
 
     <form id="checkout" class="form" novalidate>
-      <div class="field">
-        <label for="email">بريدك الإلكتروني</label>
-        <input class="input" id="email" name="email" type="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="email-hint">
-        <p class="hint" id="email-hint" aria-live="polite">تدخل فيه لدروسك. بعد الدفع تختار كلمة المرور.</p>
-      </div>
-
       <div class="promo-box">
         <button class="link promo-toggle" type="button" data-promo-toggle aria-expanded="false" aria-controls="promo-wrap">عندك رمز خصم؟</button>
         <div class="field" id="promo-wrap" hidden>
@@ -75,7 +69,7 @@
         <p class="hint pay-wait" data-pay-wait>نجهّز لك الدفع…</p>
         <p class="hint pay-off" data-pay-off hidden>الدفع الإلكتروني يفتح قريباً. تقدر تشترك الحين مباشرة مع يوسف: <a class="link" href="https://wa.me/966557774992?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%83" target="_blank" rel="noopener">واتساب</a></p>
       </div>
-      <p class="consent">آبل باي ومدى وفيزا وماستركارد عبر بوابة «ميسّر»، وبيانات البطاقة ما تمر على موقعنا. السعر نفسه بأي طريقة. <a href="course.html#refund">سياسة الاسترجاع</a>.</p>
+      <p class="consent">آبل باي ومدى وفيزا وماستركارد عبر بوابة «ميسّر»، وبيانات البطاقة ما تمر على موقعنا. السعر نفسه بأي طريقة. بعد الدفع تكتب بريدك وتختار كلمة المرور. <a href="course.html#refund">سياسة الاسترجاع</a>.</p>
     </form>
 
     <section id="co-result" class="card co-success" hidden tabindex="-1" aria-live="polite"></section>
@@ -83,6 +77,6 @@
 </main>
 <template id="t-tick"><svg><use href="#i-check"/></svg></template>
 
-<script src="assets/js/app.js?v=42443bb74e" defer></script>
+<script src="assets/js/app.js?v=fb6e9b773a" defer></script>
 </body>
 </html>

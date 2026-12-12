@@ -123,7 +123,7 @@
     if (exp * 1000 < Date.now()) { lsSet('mac.auth', null); return null; }
     return a;
   };
-  var saveAuth = function (d) { lsSet('mac.auth', { token: d.token, email: d.email, expires: d.expires }); };
+  var saveAuth = function (d) { lsSet('mac.auth', { token: d.token, email: d.email }); };   // قرار 2026-12-12: لا مدة اشتراك تُعرض
   var dateAr = function (iso) { try { return new Date(iso).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return String(iso).slice(0, 10); } };
   var uuid = function () { try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var h = [].map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join(''); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20); };
   // تصحيح أخطاء النطاق الشائعة في البريد (gmail.con ← gmail.com)
@@ -166,14 +166,14 @@
     if (!FREE && !A) {
       lessonPlayer.dataset.locked = '1'; lessonPlayer.classList.add('locked');
       var lo = document.createElement('div'); lo.className = 'lock-over';
-      lo.innerHTML = '<svg aria-hidden="true"><use href="#i-lock"/></svg><h2 class="h3">هذا الدرس للمشتركين</h2><p>14 درس بجودة 4K، واشتراك 3 أشهر. الدرس الأول مجاني.</p>' +
+      lo.innerHTML = '<svg aria-hidden="true"><use href="#i-lock"/></svg><h2 class="h3">هذا الدرس للمشتركين</h2><p>14 درس بجودة 4K. الدرس الأول مجاني.</p>' +
         '<a class="btn btn-primary" href="checkout.html">اشترك · 99 ر.س</a><a class="link" href="dashboard.html?next=' + encodeURIComponent('lesson.html?n=' + N) + '">عندي حساب، أدخل</a>';
       lessonPlayer.appendChild(lo);
     }
     if (!A) {
       set('.lesson-nav', function (nav) {
         var b = document.createElement('div'); b.className = 'buy-strip';
-        b.innerHTML = '<p><b>' + (FREE ? 'عجبك الدرس؟' : 'الدورة كاملة') + '</b> 14 درس تخليك تتعامل مع الماك بثقة، باشتراك 3 أشهر.</p><a class="btn btn-primary" href="checkout.html">اشترك · 99 ر.س</a>';
+        b.innerHTML = '<p><b>' + (FREE ? 'عجبك الدرس؟' : 'الدورة كاملة') + '</b> 14 درس تخليك تتعامل مع الماك بثقة.</p><a class="btn btn-primary" href="checkout.html">اشترك · 99 ر.س</a>';
         nav.parentNode.insertBefore(b, nav);
       });
       document.querySelectorAll('.outline a[data-n]').forEach(function (a) { if (+a.dataset.n > 1) a.classList.add('is-locked'); });
@@ -304,23 +304,19 @@
   var form = document.getElementById('checkout');
   if (form) {
     var Q = new URLSearchParams(location.search), T = Q.get('t') || '';
-    var emailEl = form.querySelector('#email'), hint = document.getElementById('email-hint'), HINT0 = hint.textContent;
     var promoEl = form.querySelector('#promo'), promoMsg = document.getElementById('promo-msg');
     var mount = form.querySelector('[data-pay-mount]'), wait = form.querySelector('[data-pay-wait]'), off = form.querySelector('[data-pay-off]');
     var result = document.getElementById('co-result'), title = document.querySelector('[data-co-title]');
     var money = function (n) { return (n % 1 ? n.toFixed(2) : String(n)) + ' ر.س'; };
     var quote = null, gid = null;
-    var a0 = auth(); if (a0 && !emailEl.value) emailEl.value = a0.email;
-    var checkEmail = function (strict) {
-      var v = emailEl.value.trim().toLowerCase(), dom = v.split('@')[1] || '';
-      hint.className = 'hint'; emailEl.removeAttribute('aria-invalid');
+    // قرار يوسف 2026-12-12: ما يكتب شي قبل الدفع. البريد وكلمة المرور في شاشة «مبروك» بعد الدفع
+    var checkEmail = function (el, hint, strict) {
+      var v = el.value.trim().toLowerCase(), dom = v.split('@')[1] || '';
+      hint.className = 'hint'; el.removeAttribute('aria-invalid');
       if (FIX[dom]) { hint.innerHTML = 'تقصد <button type="button" class="link" data-fix>' + esc(v.split('@')[0] + '@' + FIX[dom]) + '</button>؟'; hint.className = 'hint bad'; return false; }
-      if (!EMAIL_RE.test(v)) { if (strict) { hint.textContent = v ? 'البريد هذا شكله ناقص. تأكد منه.' : 'اكتب بريدك أول، فيه تدخل لدروسك.'; hint.className = 'hint bad'; emailEl.setAttribute('aria-invalid', 'true'); } else hint.textContent = HINT0; return false; }
-      hint.textContent = HINT0; return true;
+      if (!EMAIL_RE.test(v)) { if (strict) { hint.textContent = v ? 'البريد هذا شكله ناقص. تأكد منه.' : 'اكتب بريدك، فيه تدخل لدروسك.'; hint.className = 'hint bad'; el.setAttribute('aria-invalid', 'true'); } else hint.textContent = ''; return false; }
+      hint.textContent = ''; return true;
     };
-    emailEl.addEventListener('blur', function () { if (emailEl.value) checkEmail(true); });
-    emailEl.addEventListener('input', function () { if (emailEl.getAttribute('aria-invalid')) checkEmail(false); });
-    hint.addEventListener('click', function (e) { if (e.target.matches('[data-fix]')) { emailEl.value = e.target.textContent; checkEmail(true); emailEl.focus(); } });
     var tog = form.querySelector('[data-promo-toggle]'), wrap = document.getElementById('promo-wrap');
     tog.addEventListener('click', function () { wrap.hidden = !wrap.hidden; tog.setAttribute('aria-expanded', String(!wrap.hidden)); if (!wrap.hidden) promoEl.focus(); });
     var paintTotal = function () {
@@ -357,16 +353,14 @@
             publishable_api_key: quote.pk, callback_url: location.origin + location.pathname, metadata: { product: 'MAC' },
             methods: ['applepay', 'creditcard'], supported_networks: ['mada', 'visa', 'mastercard'],
             apple_pay: { country: 'SA', label: 'Yousef Alshamrani', validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate' },
-            // قبل إنشاء الدفع عند ميسّر (بعد Face ID أو زر البطاقة): البريد لازم يكون صحيح، ونسجّل العملية عندنا بنفس الرقم والمبلغ
+            // قبل إنشاء الدفع عند ميسّر (بعد Face ID أو زر البطاقة): نسجّل العملية عندنا بنفس الرقم والمبلغ، بلا أي بيانات من العميل
             on_initiating: async function () {
-              if (!checkEmail(true)) { emailEl.focus(); emailEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); return false; }
-              var em = emailEl.value.trim().toLowerCase();
               try {
-                var r = await macPost('/v1/mac/start', { id: gid, email: em, promo: quote.promo || '', t: T });
-                if (r && r.id === gid && r.amount === quote.amount) { lsSet('mac.pay', { id: gid, email: em, at: Date.now() }); return {}; }
-                hint.textContent = (r && r.error) || 'تعذّر بدء الدفع الآن، ما خُصم شيء.'; hint.className = 'hint bad';
-              } catch (e) { hint.textContent = 'تعذّر الاتصال، ما خُصم شيء. جرّب مرة ثانية.'; hint.className = 'hint bad'; }
-              return false;
+                var r = await macPost('/v1/mac/start', { id: gid, promo: quote.promo || '', t: T });
+                if (r && r.id === gid && r.amount === quote.amount) { lsSet('mac.pay', { id: gid, at: Date.now() }); return {}; }
+                promoMsg.textContent = (r && r.error) || 'تعذّر بدء الدفع الآن، ما خُصم شيء.'; promoMsg.className = 'hint bad';
+              } catch (e) { promoMsg.textContent = 'تعذّر الاتصال، ما خُصم شيء. جرّب مرة ثانية.'; promoMsg.className = 'hint bad'; }
+              wrap.hidden = false; return false;
             },
             on_completed: async function (p) { if (p && p.status === 'paid') confirmPay(gid, 0); }
           });
@@ -404,34 +398,46 @@
         if (d.status === 'failed') return failed(d);
         if (d._s >= 400 && d._s !== 404) return problem(d.error);
         if (tries < 8) return setTimeout(function () { confirmPay(id, tries + 1); }, 2500);
-        problem('الدفع قيد التأكيد. إذا خُصم المبلغ فاشتراكك محفوظ، حدّث الصفحة بعد دقيقة.');
+        problem('الدفع قيد التأكيد. إذا خُصم المبلغ فدورتك محفوظة، حدّث الصفحة بعد دقيقة.');
       }).catch(function () { if (tries < 8) setTimeout(function () { confirmPay(id, tries + 1); }, 2500); else problem('تعذّر الاتصال. حدّث الصفحة بعد شوي.'); });
     };
     var paid = function (d) {
       title.textContent = 'تم الدفع، مبروك.';
-      if (d.needPass) {
-        show(tick() + '<h2 class="h2">الدورة صارت لك.</h2><p class="muted">اشتراكك لين ' + esc(dateAr(d.expires)) + '. باقي خطوة: اختر كلمة المرور اللي تدخل فيها.</p>' +
+      // الملخص يعرض المبلغ اللي دفعه فعلاً (من الخادم، حتى لو رجعت الصفحة بعد آبل باي أو 3D Secure)، وبلا سطر الاسترجاع
+      if (typeof d.total === 'number') { quote = { price: 99, total: d.total, promo: d.promo || null }; paintTotal(); }
+      var rf = document.querySelector('[data-refund]'); if (rf) rf.hidden = true;
+      if (d.needAccount || d.needPass) {
+        var a0 = auth(), em0 = d.email || (a0 && a0.email) || '';
+        show(tick() + '<h2 class="h2">الدورة صارت لك.</h2><p class="muted">باقي خطوة: ' + (d.needAccount ? 'اكتب بريدك واختر كلمة مرور، فيهم تدخل لدروسك من أي جهاز.' : 'اختر كلمة المرور اللي تدخل فيها.') + '</p>' +
           '<form id="setpass" class="form" novalidate style="margin-top: var(--s-4)">' +
-          '<div class="field"><label for="s-email">بريدك</label><input class="input" id="s-email" type="email" dir="ltr" autocomplete="username" value="' + esc(d.email) + '" readonly></div>' +
+          '<div class="field"><label for="s-email">بريدك الإلكتروني</label><input class="input" id="s-email" type="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="s-ehint" value="' + esc(em0) + '"' + (d.needAccount ? '' : ' readonly') + '><p class="hint" id="s-ehint" aria-live="polite"></p></div>' +
           '<div class="field"><label for="s-pass">كلمة المرور</label><input class="input" id="s-pass" type="password" dir="ltr" autocomplete="new-password" minlength="8" required aria-describedby="s-hint"><p class="hint" id="s-hint">8 أحرف أو أكثر.</p></div>' +
           '<div class="field"><label for="s-pass2">أكّد كلمة المرور</label><input class="input" id="s-pass2" type="password" dir="ltr" autocomplete="new-password" required></div>' +
           '<button class="btn btn-primary btn-block" type="submit">احفظ وابدأ الدرس الأول</button><p class="hint" data-s-msg aria-live="polite"></p></form>');
-        var f = document.getElementById('setpass'), msg = f.querySelector('[data-s-msg]');
+        var f = document.getElementById('setpass'), msg = f.querySelector('[data-s-msg]'), se = f.querySelector('#s-email'), sh = f.querySelector('#s-ehint');
+        if (d.needAccount) {
+          se.addEventListener('blur', function () { if (se.value) checkEmail(se, sh, true); });
+          se.addEventListener('input', function () { if (se.getAttribute('aria-invalid')) checkEmail(se, sh, false); });
+          sh.addEventListener('click', function (e) { if (e.target.matches('[data-fix]')) { se.value = e.target.textContent; checkEmail(se, sh, true); f.querySelector('#s-pass').focus(); } });
+          if (!em0) setTimeout(function () { se.focus(); }, 50);
+        }
         f.addEventListener('submit', function (e) {
           e.preventDefault();
+          if (d.needAccount && !checkEmail(se, sh, true)) { se.focus(); return; }
           var p1 = f.querySelector('#s-pass').value, p2 = f.querySelector('#s-pass2').value;
           if (p1.length < 8) { msg.textContent = 'كلمة المرور لازم تكون 8 أحرف أو أكثر.'; msg.className = 'hint bad'; return; }
           if (p1 !== p2) { msg.textContent = 'كلمتا المرور مو متطابقتين.'; msg.className = 'hint bad'; return; }
           msg.textContent = 'لحظات…'; msg.className = 'hint';
-          macPost('/v1/mac/setup', { id: d.id, password: p1 }).then(function (r) {
+          macPost('/v1/mac/setup', { id: d.id, email: se.value.trim().toLowerCase(), password: p1 }).then(function (r) {
             if (r.ok) { saveAuth(r); lsSet('mac.pay', null); location.href = 'lesson.html?n=1'; return; }
-            if (r.login) { location.href = 'dashboard.html'; return; }
+            if (r.login) { lsSet('mac.pay', null); location.href = 'dashboard.html'; return; }
+            if (r.field === 'email') { sh.textContent = r.error; sh.className = 'hint bad'; se.setAttribute('aria-invalid', 'true'); msg.textContent = ''; se.focus(); return; }
             msg.textContent = r.error || 'تعذّر الحفظ، جرّب مرة ثانية.'; msg.className = 'hint bad';
           }).catch(function () { msg.textContent = 'تعذّر الاتصال، جرّب مرة ثانية.'; msg.className = 'hint bad'; });
         });
       } else {
         lsSet('mac.pay', null);
-        show(tick() + '<h2 class="h2">تم، واشتراكك امتد.</h2><p class="muted">اشتراكك الحين لين ' + esc(dateAr(d.expires)) + '. ادخل ببريدك وكلمة المرور.</p><a class="btn btn-primary" href="dashboard.html" style="margin-top: var(--s-4)">ادخل لدروسك</a>');
+        show(tick() + '<h2 class="h2">تم الدفع.</h2><p class="muted">الدورة على حسابك' + (d.email ? ' <bdi dir="ltr">' + esc(d.email) + '</bdi>' : '') + '. ادخل ببريدك وكلمة المرور.</p><a class="btn btn-primary" href="dashboard.html" style="margin-top: var(--s-4)">ادخل لدروسك</a>');
       }
     };
     var failed = function (d) {
@@ -459,7 +465,7 @@
     var paintAuth = function () {
       var a = auth();
       authIn.hidden = !a; authOut.hidden = !!a;
-      var se = document.querySelector('[data-sub-end]'); if (se && a) se.textContent = 'اشتراكك لين ' + dateAr(a.expires);
+      var se = document.querySelector('[data-acct-email]'); if (se && a && a.email) se.textContent = a.email;
       if (a) { var nx = new URLSearchParams(location.search).get('next'); if (nx && /^lesson\.html\?n=\d{1,2}$/.test(nx)) location.replace(nx); }
     };
     paintAuth();
