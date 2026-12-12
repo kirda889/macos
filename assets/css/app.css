@@ -516,7 +516,7 @@ main#main { overflow-x: clip; }
 div#mysr { font-family: var(--font-b); }
 /* ألوان نموذج ميسّر على ألوان الموقع (فاتح وداكن) */
 div#mysr label, div#mysr legend { color: var(--ink) !important; }
-div#mysr .text-neutral-800\/90 { color: var(--muted) !important; }
+div#mysr .text-neutral-800\/90 { color: var(--muted) !important; -webkit-text-fill-color: var(--muted); }
 div#mysr button.w-full { background-color: var(--accent) !important; color: var(--on-accent) !important; font-weight: 700; }
 div#mysr button.w-full * { color: inherit !important; }
 div#mysr button.w-full:disabled { opacity: .55; }
