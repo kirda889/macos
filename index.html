@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="preload" href="assets/home/media/apple/hero.webp" as="image" media="(min-width: 768px)">
 <link rel="preload" href="assets/home/media/apple/hero-m.webp" as="image" media="(max-width: 767px)">
-<link rel="stylesheet" href="assets/home/cinema.css?v=16">
+<link rel="stylesheet" href="assets/home/cinema.css?v=17">
 </head>
 <body>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
@@ -52,6 +52,7 @@
           <a class="btn" href="course.html">ابدأ الدورة · 99 ر.س</a>
           <a class="link" href="#mini">شاهد درس كامل مجاناً</a>
         </div>
+        <p class="hero-proof" data-rise style="--i:4"><b class="num" data-students>340</b> طالب اشتركوا في الدورة</p>
       </div>
     </div>
   </section>
@@ -215,7 +216,7 @@
   <section class="section light final" data-light data-final aria-labelledby="final-title">
     <div class="wrap narrow center">
       <h2 class="display-sm" id="final-title" data-words>ابدأ من الدرس الأول اليوم.</h2>
-      <p class="muted" data-rise>14 درس، و87 دقيقة.</p>
+      <p class="muted" data-rise>14 درس، و87 دقيقة، و<span class="num" data-students>340</span> طالب بدأوا قبلك.</p>
       <a class="btn" href="course.html" data-rise style="--i:1">ابدأ الدورة · 99 ر.س</a>
     </div>
   </section>
@@ -236,5 +237,7 @@
 
 <a class="float-cta" href="course.html" data-float>ابدأ الدورة · <span class="num">99</span> ر.س</a>
 <script src="assets/home/cinema.js?v=16" defer></script>
+<script>/* عدّاد الطلاب (2026-12-13): 340 من تيتشبل (2022-08 إلى 2026-12، ثابت) + المشترين الجدد من الموقع (/v1/mac/students). لو تعذّر الطلب يبقى 340 */
+fetch('https://api.yousefalshamrani.com/v1/mac/students').then(function (r) { return r.json(); }).then(function (d) { var n = 340 + (+d.students || 0); if (n > 340) document.querySelectorAll('[data-students]').forEach(function (el) { el.textContent = n; }); }).catch(function () {});</script>
 </body>
 </html>
