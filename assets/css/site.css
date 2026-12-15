@@ -659,3 +659,32 @@ div#mysr input:focus { outline: none; box-shadow: 0 0 0 3px rgba(255, 225, 77, .
 /* سطر الألوان تحت السلايدر */
 .color-line { margin: 28px auto 0; max-width: 34em; text-align: center; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.7; color: var(--sub); }
 @media (max-width: 899px) { .c-film-sec .c-film { border-radius: 0; -webkit-mask-image: none; box-shadow: none; } }
+/* عنوان الألوان في المنتصف */
+.c-head--center { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.c-head--center .c-sub { font-size: clamp(18px, 2.2vw, 22px); color: var(--sub); }
+/* معرض بأسهم (ميوتد ← اللابتوب) */
+.gal-track { display: flex; gap: clamp(16px, 2.4vw, 28px); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.gal-track::-webkit-scrollbar { display: none; }
+.gal-slide { flex: 0 0 calc(100% - 140px); scroll-snap-align: start; min-width: 0; }
+.gal-media { margin: 0; border-radius: 22px; overflow: hidden; background: #000; }
+.gal-media img { display: block; width: 100%; height: auto; }
+.gal-cap { margin: 18px 0 0; max-width: 40em; font-size: clamp(16px, 1.6vw, 19px); line-height: 1.75; color: var(--fg2); }
+.gal-cap b { color: var(--fg); font-weight: 600; }
+.gal-nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 22px; }
+.gal-btn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgba(128, 128, 128, .22); color: var(--fg); cursor: pointer; transition: opacity .2s ease, background-color .2s ease; }
+.gal-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.gal-btn:hover:not(:disabled) { background: rgba(128, 128, 128, .34); }
+.gal-btn:disabled { opacity: .35; cursor: default; }
+.gal-btn:focus-visible { outline: 2px solid var(--fg); outline-offset: 3px; }
+/* يوسف في آخر الصفحة */
+.teacher-grid { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.teacher-photo { display: block; width: 100%; height: auto; border-radius: 22px; }
+.c-teacher .lede { margin: 14px 0 0; max-width: 34em; }
+.teacher-more { margin: 16px 0 0; max-width: 34em; font-size: 17px; line-height: 1.8; color: var(--sub); }
+.teacher-yt { display: inline-block; margin-top: 18px; }
+@media (max-width: 899px) {
+  .gal-slide { flex-basis: 88%; }
+  .gal-media { border-radius: 14px; }
+  .teacher-grid { grid-template-columns: 1fr; }
+  .teacher-photo { max-width: 300px; }
+}

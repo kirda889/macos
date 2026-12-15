@@ -166,7 +166,7 @@
   if (lessonPlayer) {
     var FCPC = !!document.querySelector('.lesson-layout[data-course="fcp"]');
     var C = FCPC
-      ? { L: FCP_LESSONS, base: 'https://fcp-videos.yousefalshamrani.workers.dev/', page: 'fcp-lesson.html', home: 'fcp.html', co: 'checkout.html?c=fcp', price: '190', name: 'مونتاج فاينال كت برو', pitch: '22 درس تركّب فيها فيلمك من لقطات خام.', lockP: '22 درس بجودة 4K. الدرس الأول مجاني.', done: 'fcp-course-done', a: fcpAuth(), img: function (x) { return 'assets/img/fcp/' + x.img + '-960.jpg'; }, end: 'fcp.html', endT: 'رجوع لصفحة الدورة', endImg: 'assets/img/fcp/thumb-learn-960.jpg' }
+      ? { L: FCP_LESSONS, base: 'https://fcp-videos.yousefalshamrani.workers.dev/', page: 'fcp-lesson.html', home: 'fcp.html', co: 'checkout.html?c=fcp', price: '120', name: 'مونتاج فاينال كت برو', pitch: '22 درس تركّب فيها فيلمك من لقطات خام.', lockP: '22 درس بجودة 4K. الدرس الأول مجاني.', done: 'fcp-course-done', a: fcpAuth(), img: function (x) { return 'assets/img/fcp/' + x.img + '-960.jpg'; }, end: 'fcp.html', endT: 'رجوع لصفحة الدورة', endImg: 'assets/img/fcp/thumb-learn-960.jpg' }
       : { L: LESSONS, base: VIDEO_BASE, page: 'lesson.html', home: 'course.html', co: 'checkout.html', price: '99', name: 'احترف نظام الماك', pitch: '14 درس تخليك تتعامل مع الماك بثقة.', lockP: '14 درس بجودة 4K. الدرس الأول مجاني.', done: 'mac-course-done', a: auth(), img: function (x) { return 'assets/img/real/lesson-' + x.id + '-960.jpg'; }, end: 'dashboard.html', endT: 'رجوع للوحتك', endImg: 'assets/img/real/course-card-480.jpg' };
     var LL = C.L;
     var mm = function (s) { return Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0'); };
@@ -331,15 +331,15 @@
     var PROD = Q.get('c') === 'fcp' ? 'fcp' : 'mac';
     if (PROD === 'mac' && Q.get('id')) { var fp0 = lsGet('fcp.pay'); if (fp0 && fp0.id === Q.get('id')) PROD = 'fcp'; }
     var PI = PROD === 'fcp'
-      ? { price: 190, name: 'مونتاج فاينال كت برو', desc: 'دورة مونتاج فاينال كت برو', meta: 'FCP', pay: 'fcp.pay', a: fcpAuth, first: 'fcp-lesson.html?n=1', home: 'fcp.html', q: '?c=fcp', wa: 'دفعت لدورة فاينال كت وما اكتمل التأكيد' }
+      ? { price: 120, name: 'مونتاج فاينال كت برو', desc: 'دورة مونتاج فاينال كت برو', meta: 'FCP', pay: 'fcp.pay', a: fcpAuth, first: 'fcp-lesson.html?n=1', home: 'fcp.html', q: '?c=fcp', wa: 'دفعت لدورة فاينال كت وما اكتمل التأكيد' }
       : { price: 99, name: 'احترف نظام الماك', desc: 'دورة احترف نظام الماك', meta: 'MAC', pay: 'mac.pay', a: auth, first: 'lesson.html?n=1', home: 'course.html', q: '', wa: 'دفعت لدورة الماك وما اكتمل التأكيد' };
     if (PROD === 'fcp') {   // ملخص الطلب لفاينال كت (الصفحة نفسها، النصوص تتبدل)
       document.title = 'الدفع · مونتاج فاينال كت برو';
       var st = document.getElementById('sum-title'); if (st) st.textContent = PI.name;
       var sm0 = document.querySelector('.sum-meta'); if (sm0) sm0.innerHTML = '<span class="num">22</span> درس · <span class="num">123</span> دقيقة · بالعربي';
       var si = document.querySelector('.sum-img img'); if (si) { si.src = 'assets/img/fcp/thumb-learn-960.jpg'; si.width = 960; si.height = 540; }
-      var cl = document.querySelector('.co-line:not(.co-disc) span:last-child'); if (cl) cl.innerHTML = '<span class="num">190</span> ر.س';
-      document.querySelectorAll('[data-total]').forEach(function (el) { if (el.hasAttribute('data-big')) el.innerHTML = '190<small> ر.س</small>'; else el.textContent = '190 ر.س'; });
+      var cl = document.querySelector('.co-line:not(.co-disc) span:last-child'); if (cl) cl.innerHTML = '<span class="num">120</span> ر.س';
+      document.querySelectorAll('[data-total]').forEach(function (el) { if (el.hasAttribute('data-big')) el.innerHTML = '120<small> ر.س</small>'; else el.textContent = '120 ر.س'; });
       var mn = document.querySelector('.co-mini span'); if (mn) mn.textContent = PI.name;
       var cp = document.querySelector('.co-proof'); if (cp) cp.hidden = true;
       var rl = document.querySelector('.consent a[href="course.html#refund"]'); if (rl) rl.href = 'fcp.html#refund';
@@ -628,4 +628,60 @@
   }
   function q() { if (!busy) { busy = true; requestAnimationFrame(f); } }
   window.addEventListener('scroll', q, { passive: true }); window.addEventListener('resize', q); f();
+})();
+
+/* معرض بأسهم مثل صفحة فاينال كت في موقع أبل: السهم الأيسر للشريحة التالية (يوسف 2026-12-15) */
+(function () {
+  document.querySelectorAll('[data-gal]').forEach(function (g) {
+    var t = g.querySelector('.gal-track'), sl = t.querySelectorAll('.gal-slide'), bs = g.querySelectorAll('.gal-btn');
+    function cur() { var best = 0, bd = 1e9, tr = t.getBoundingClientRect(); sl.forEach(function (s, i) { var d = Math.abs(s.getBoundingClientRect().right - tr.right); if (d < bd) { bd = d; best = i; } }); return best; }
+    function upd() { var i = cur(); bs[0].disabled = i <= 0; bs[1].disabled = i >= sl.length - 1; }
+    function go(i) { i = Math.max(0, Math.min(sl.length - 1, i)); var tr = t.getBoundingClientRect(), r = sl[i].getBoundingClientRect(); t.scrollBy({ left: r.right - tr.right, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+    bs.forEach(function (b) { b.addEventListener('click', function () { go(cur() + Number(b.getAttribute('data-dir'))); }); });
+    var q = 0; t.addEventListener('scroll', function () { if (!q) q = requestAnimationFrame(function () { q = 0; upd(); }); }, { passive: true });
+    addEventListener('resize', upd); upd();
+  });
+})();
+
+/* فقاعة واتساب دائرية مثل موقع قياس، على صفحة فاينال كت فقط، ورقمها رقم الرد الآلي (يوسف 2026-12-15) */
+(function () {
+  var d = document; if (!d.querySelector('[data-wa]') || d.getElementById('qxwa')) return;
+  var NUM = '966544891340', KEY = 'fcp.wa', S = 52, M = 14, PEEK = 18;
+  var st = d.createElement('style');
+  st.textContent = '#qxwa{position:fixed;left:0;top:0;z-index:45;width:' + S + 'px;height:' + S + 'px;border-radius:50%;background:#25D366;display:grid;place-items:center;' +
+    'box-shadow:0 8px 22px -6px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.14);touch-action:none;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;' +
+    'transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .22s ease,background-color .28s ease,box-shadow .28s ease}' +
+    '#qxwa svg{width:28px;height:28px;fill:#fff;pointer-events:none;transition:opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1)}' +
+    '#qxwa::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#25D366;box-shadow:0 2px 6px rgba(0,0,0,.28);opacity:0;transform:scale(.3);transition:opacity .2s ease,transform .28s cubic-bezier(.2,.8,.2,1);pointer-events:none}' +
+    '#qxwa::before{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-11px 0 0 -11px;border:2px solid #25D366;border-radius:50%;opacity:0;pointer-events:none}' +
+    '#qxwa.mini{background-color:transparent;box-shadow:none}#qxwa.mini svg{opacity:0;transform:scale(.4)}#qxwa.mini::after{opacity:1;transform:scale(1)}' +
+    '#qxwa.mini.ping::before{animation:qxwaping 1.3s ease-out 1}@keyframes qxwaping{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(2.4)}}' +
+    '#qxwa.drag{transition:opacity .22s ease}#qxwa:focus-visible{outline:2px solid #128C7E;outline-offset:3px}@media print{#qxwa{display:none}}' +
+    '@media (prefers-reduced-motion:reduce){#qxwa,#qxwa svg,#qxwa::after{transition:none}#qxwa.mini.ping::before{animation:none}}';
+  d.head.appendChild(st);
+  var b = d.createElement('a');
+  b.id = 'qxwa'; b.setAttribute('aria-label', 'تواصل معي عبر واتساب'); b.tabIndex = 0;
+  b.href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent('السلام عليكم، عندي سؤال عن دورة فاينال كت');
+  b.target = '_blank'; b.rel = 'noopener';
+  b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.85 9.85 0 0 0 12.04 2zm0 18.15h-.01a8.23 8.23 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23a8.18 8.18 0 0 1 8.23 8.24c0 4.54-3.7 8.23-8.23 8.23zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.42h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29z"/></svg>';
+  d.body.appendChild(b);
+  var P = { s: 'l', y: null, t: false };
+  try { var o = JSON.parse(localStorage.getItem(KEY) || 'null'); if (o && (o.s === 'l' || o.s === 'r')) P = o; } catch (e) {}
+  function bottomLimit() { var bb = d.querySelector('.buy-bar'), h = 0; if (bb) { var r = bb.getBoundingClientRect(); if (r.height && r.top < innerHeight) h = innerHeight - r.top; } return h + 16; }
+  function clampY(y) { return Math.max(72, Math.min(innerHeight - bottomLimit() - S, y)); }
+  function place() { var y = clampY(P.y == null ? innerHeight : P.y), x; if (P.s === 'l') x = P.t ? PEEK - S : M; else x = P.t ? innerWidth - PEEK : innerWidth - S - M; b.style.transform = 'translate(' + x + 'px,' + y + 'px)'; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} }
+  var down = null, moved = false, mini = false, y0 = scrollY, pinged = false;
+  function setMini(v) { if (v === mini) return; mini = v; b.classList.toggle('mini', v); if (v && !pinged) { pinged = true; b.classList.add('ping'); } }
+  b.addEventListener('pointerdown', function (e) { down = { x: e.clientX, y: e.clientY }; moved = false; try { b.setPointerCapture(e.pointerId); } catch (x) {} });
+  b.addEventListener('pointermove', function (e) { if (!down) return; if (!moved && Math.abs(e.clientX - down.x) + Math.abs(e.clientY - down.y) < 7) return; moved = true; b.classList.add('drag'); b.style.transform = 'translate(' + (e.clientX - S / 2) + 'px,' + (e.clientY - S / 2) + 'px)'; });
+  function up(e) { if (!down) return; down = null; b.classList.remove('drag'); if (!moved) return; var cx = e.clientX; P.s = cx < innerWidth / 2 ? 'l' : 'r'; P.t = cx < 30 || cx > innerWidth - 30; P.y = clampY(e.clientY - S / 2); if (P.t) setMini(false); place(); save(); y0 = scrollY; }
+  b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up);
+  b.addEventListener('click', function (e) {
+    if (moved) { e.preventDefault(); moved = false; return; }
+    if (P.t) { e.preventDefault(); P.t = false; place(); save(); setMini(false); y0 = scrollY; return; }
+    if (mini) { e.preventDefault(); setMini(false); y0 = scrollY; return; }
+  });
+  addEventListener('scroll', function () { if (!mini && !P.t && !down && Math.abs(scrollY - y0) > 24) setMini(true); place(); }, { passive: true });
+  addEventListener('resize', place); place();
 })();
