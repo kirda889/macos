@@ -207,6 +207,16 @@
     set('[data-l-kicker]', function (el) { el.textContent = 'القسم ' + L.s + ' · الدرس ' + (inSec.indexOf(L) + 1) + ' من ' + inSec.length; });
     set('[data-l-title]', function (el) { el.textContent = L.t; });
     set('[data-l-desc]', function (el) { el.textContent = L.desc || DESCS[N - 1] || ''; });
+    // ملفات التدريب (2026-12-16): الدرس 1 = الفيلم، والدرس 13 = الألوان. على R2 عبر عامل fcp-files وبنفس رمز fcp.auth.
+    // رابط عادي بـ download، لا fetch: الملف فوق الجيجا، والعامل يدعم الاستكمال لو انقطع
+    var TF = FCPC ? { '01': { k: 'film', t: 'ملفات تدريب الفيلم', z: 'لقطات الفيلم والهايبرلابس والمؤثرات · 1.4 جيجا' }, '13': { k: 'color', t: 'ملفات تدريب الألوان', z: '11 لقطة لقسم الألوان · 0.8 جيجا' } }[L.id] : null;
+    if (TF) set('[data-l-desc]', function (d) {
+      var f = document.createElement('div'); f.className = 'buy-strip files-strip';
+      f.innerHTML = '<p><b>' + TF.t + '</b> ' + TF.z + '</p>' + (A
+        ? '<a class="btn btn-primary" href="https://fcp-files.yousefalshamrani.workers.dev/t/' + encodeURIComponent(A.token) + '/' + TF.k + '.zip" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>تنزيل الملفات</a>'
+        : '<a class="btn btn-ghost" href="' + C.co + '"><svg aria-hidden="true"><use href="#i-lock"/></svg>للمشتركين</a>');
+      d.parentNode.insertBefore(f, d.nextSibling);
+    });
     document.title = L.t + ' · ' + C.name;
     set('[data-l-task]', function (el) { if (L.task) el.querySelector('[data-l-task-text]').textContent = L.task; else el.hidden = true; });
     set('[data-l-next]', function (el) {

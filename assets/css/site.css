@@ -705,3 +705,7 @@ div#mysr input:focus { outline: none; box-shadow: 0 0 0 3px rgba(255, 225, 77, .
   .hstack-over { border-radius: 0; box-shadow: none; }
   .hstack-over > .wrap { transform: none; }
 }
+
+/* ملفات التدريب في الدرس 1 و13 (2026-12-16) */
+.files-strip { margin-top: 18px; }
+.files-strip .btn svg { width: 18px; height: 18px; flex: none; }
