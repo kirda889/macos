@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الدفع · احترف نظام الماك</title>
 <meta name="description" content="إتمام الاشتراك في دورة احترف نظام الماك.">
-<meta name="theme-color" content="#FBFAF5">
+<meta name="theme-color" content="#0B0B0D">
 <link rel="icon" href="data:,">
-<script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
+<script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark';if(t==='light')document.querySelector('meta[name=theme-color]').content='#F5F5F7'})();</script>
 <link rel="preload" href="assets/fonts/Beiruti-200-arabic-92e9c9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic-6fbb1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2c8dfcd5b5">
+<link rel="stylesheet" href="assets/css/site.css?v=59db2e735d">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-allow-scroll>
@@ -29,29 +29,38 @@
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="site-head"><div class="wrap head-row">
+<header class="bar site-head"><div class="bar-row">
   <a class="brand" href="index.html">يوسف الشمراني</a>
-  <span class="secure"><svg><use href="#i-lock"/></svg>دفع آمن</span>
-  <button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="التبديل للوضع الليلي"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
+  <span class="secure"><svg aria-hidden="true"><use href="#i-lock"/></svg>دفع آمن</span>
+  <button class="theme-btn" type="button" aria-pressed="false" aria-label="التبديل للوضع النهاري"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
 </div></header>
 <main id="main" class="wrap co-grid">
   <aside class="card co-summary" aria-labelledby="sum-title">
-    <h2 class="h3" id="sum-title">طلبك</h2>
-    <div class="co-item">
-      <img src="assets/img/real/course-card-480.jpg" width="480" height="358" alt="" loading="lazy">
-      <div><b>احترف نظام الماك</b><p class="muted" style="font-size: var(--fs-small)">14 درس · 87 دقيقة</p></div>
+    <div class="sum-img"><img src="assets/img/real/course-card-800.jpg" width="800" height="447" alt="" loading="lazy"></div>
+    <div class="sum-body">
+      <h2 class="h3" id="sum-title">احترف نظام الماك</h2>
+      <p class="sum-meta muted"><span class="num">14</span> درس · <span class="num">87</span> دقيقة · بالعربي</p>
+      <div class="co-lines">
+        <p class="co-line"><span>سعر الدورة</span><span><span class="num">99</span> ر.س</span></p>
+        <p class="co-line co-disc" data-disc-line hidden><span>خصم <bdi data-disc-code></bdi></span><span data-disc-amt></span></p>
+      </div>
+      <p class="co-total"><span>الإجمالي</span><b data-total data-big>99<small> ر.س</small></b></p>
+      <p class="refund" data-refund><svg aria-hidden="true"><use href="#i-shield"/></svg><span>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</span></p>
+      <p class="co-proof"><b class="num" data-students>340</b> طالب اشتركوا قبلك</p>
     </div>
-    <p class="co-line"><span>سعر الدورة</span><span class="num">99 ر.س</span></p>
-    <p class="co-line co-disc" data-disc-line hidden><span>خصم <bdi data-disc-code></bdi></span><span class="num" data-disc-amt></span></p>
-    <p class="co-total"><span>الإجمالي</span><b class="num" data-total>99 ر.س</b></p>
-    <p class="refund muted" data-refund><svg aria-hidden="true" style="width:18px;height:18px;flex:none;margin-top:3px;color:var(--ok)"><use href="#i-shield"/></svg><span>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</span></p>
   </aside>
 
   <div class="co-main">
     <h1 class="h1 co-title" data-co-title>خطوة وحدة وتبدأ.</h1>
-    <p class="co-mini" aria-hidden="true"><span>احترف نظام الماك</span><b class="num" data-total>99 ر.س</b></p>
+    <p class="co-lede">ادفع، وبعدها تكتب بريدك وتختار كلمة المرور، وتبدأ الدرس الأول على طول.</p>
+    <p class="co-mini" aria-hidden="true"><span>احترف نظام الماك</span><b data-total>99 ر.س</b></p>
 
     <form id="checkout" class="form" novalidate>
+      <div class="pay-box" aria-label="الدفع">
+        <div id="mysr" class="mysr-form" data-pay-mount></div>
+        <p class="hint pay-wait" data-pay-wait>نجهّز لك الدفع…</p>
+        <p class="hint pay-off" data-pay-off hidden>الدفع الإلكتروني يفتح قريباً. تقدر تشترك الحين مباشرة مع يوسف: <a class="link" href="https://wa.me/966557774992?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%83" target="_blank" rel="noopener">واتساب</a></p>
+      </div>
       <div class="promo-box">
         <button class="link promo-toggle" type="button" data-promo-toggle aria-expanded="false" aria-controls="promo-wrap">عندك رمز خصم؟</button>
         <div class="field" id="promo-wrap" hidden>
@@ -63,13 +72,7 @@
           <p class="hint" id="promo-msg" aria-live="polite"></p>
         </div>
       </div>
-
-      <div class="pay-box" aria-label="الدفع">
-        <div id="mysr" class="mysr-form" data-pay-mount></div>
-        <p class="hint pay-wait" data-pay-wait>نجهّز لك الدفع…</p>
-        <p class="hint pay-off" data-pay-off hidden>الدفع الإلكتروني يفتح قريباً. تقدر تشترك الحين مباشرة مع يوسف: <a class="link" href="https://wa.me/966557774992?text=%D8%A3%D8%A8%D8%BA%D9%89%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20%D8%AF%D9%88%D8%B1%D8%A9%20%D8%A7%D9%84%D9%85%D8%A7%D9%83" target="_blank" rel="noopener">واتساب</a></p>
-      </div>
-      <p class="consent">آبل باي ومدى وفيزا وماستركارد عبر بوابة «ميسّر»، وبيانات البطاقة ما تمر على موقعنا. السعر نفسه بأي طريقة. بعد الدفع تكتب بريدك وتختار كلمة المرور. <a href="course.html#refund">سياسة الاسترجاع</a>.</p>
+      <p class="consent">آبل باي ومدى وفيزا وماستركارد عبر بوابة «ميسّر»، وبيانات البطاقة ما تمر على موقعنا. السعر نفسه بأي طريقة. <a href="course.html#refund">سياسة الاسترجاع</a>.</p>
     </form>
 
     <section id="co-result" class="card co-success" hidden tabindex="-1" aria-live="polite"></section>
@@ -77,6 +80,6 @@
 </main>
 <template id="t-tick"><svg><use href="#i-check"/></svg></template>
 
-<script src="assets/js/app.js?v=fb6e9b773a" defer></script>
+<script src="assets/js/app.js?v=1aeb08eb98" defer></script>
 </body>
 </html>

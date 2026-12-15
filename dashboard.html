@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>لوحتك · يوسف الشمراني</title>
 <meta name="description" content="دوراتك وتقدّمك.">
-<meta name="theme-color" content="#FBFAF5">
+<meta name="theme-color" content="#0B0B0D">
 <link rel="icon" href="data:,">
-<script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})();</script>
+<script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark';if(t==='light')document.querySelector('meta[name=theme-color]').content='#F5F5F7'})();</script>
 <link rel="preload" href="assets/fonts/Beiruti-200-arabic-92e9c9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic-6fbb1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=2c8dfcd5b5">
+<link rel="stylesheet" href="assets/css/site.css?v=59db2e735d">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-allow-scroll>
@@ -29,12 +29,12 @@
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.5c0 4.3-3 7.9-7 9.5-4-1.6-7-5.2-7-9.5V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2.2 2.2L15.5 10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 </svg>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
-<header class="site-head">
-  <div class="wrap head-row">
+<header class="bar site-head">
+  <div class="bar-row">
     <a class="brand" href="index.html">يوسف الشمراني</a>
-    <nav class="nav" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="course.html">دورة الماك</a><a href="index.html#mini">جرّب درس</a><a href="dashboard.html" aria-current="page">دخول الطلاب</a></nav>
-    <button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="التبديل للوضع الليلي"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
-    <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="فتح القائمة"><svg><use href="#i-menu"/></svg></button>
+    <nav class="bar-nav" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="course.html">دورة الماك</a><a href="index.html#mini">جرّب درس</a><a href="dashboard.html" aria-current="page">دخول الطلاب</a></nav>
+    <button class="theme-btn" type="button" aria-pressed="false" aria-label="التبديل للوضع النهاري"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="فتح القائمة"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     
   </div>
   <nav class="menu-sheet" id="menu-sheet" aria-label="القائمة"><a href="index.html">الرئيسية</a><a href="course.html">دورة الماك</a><a href="index.html#mini">جرّب درس</a><a href="dashboard.html">دخول الطلاب</a></nav>
@@ -71,44 +71,44 @@
     <div class="body">
       <p class="kicker">القسم 4 · اختصارات تسرّع عملك</p>
       <h2 class="h3" id="cont-title">السحب والإفلات بثلاث أصابع، وتصوير الشاشة</h2>
-      <div>
-        <div class="progress" role="progressbar" aria-label="تقدّمك في الدورة" aria-valuemin="0" aria-valuemax="14" aria-valuenow="5" aria-valuetext="5 من 14 درس"><i style="width:35.7%"></i></div>
-        <p class="muted" style="font-size: var(--fs-small); margin-top: var(--s-2)">خلّصت 5 من 14 درس في «احترف نظام الماك»</p>
-      </div>
+      <div class="progress" role="progressbar" aria-label="تقدّمك في الدورة" aria-valuemin="0" aria-valuemax="14" aria-valuenow="5" aria-valuetext="5 من 14 درس"><i style="width:35.7%"></i></div>
+      <p>خلّصت 5 من 14 درس في «احترف نظام الماك»</p>
       <a class="btn btn-primary" href="lesson.html?n=6">كمّل الدرس <svg aria-hidden="true"><use href="#i-next"/></svg></a>
     </div>
   </section>
 
-  <section class="stats" style="margin-top: var(--s-4)" aria-label="أرقامك">
-    <div class="card stat rv"><b class="num">5</b><span>دروس خلّصتها</span></div>
-    <div class="card stat rv" style="--d:1"><b class="num">9</b><span>دروس باقية</span></div>
-    <div class="card stat rv" style="--d:2"><b class="num">49</b><span>دقيقة وتخلّص الدورة</span></div>
+  <section class="stats" aria-label="أرقامك">
+    <div class="stat rv"><b class="num">5</b><span>دروس خلّصتها</span></div>
+    <div class="stat rv" style="--d:1"><b class="num">9</b><span>دروس باقية</span></div>
+    <div class="stat rv" style="--d:2"><b class="num">49</b><span>دقيقة وتخلّص الدورة</span></div>
   </section>
 
-  <div class="dash-grid section">
+  <div class="dash-grid">
     <section aria-labelledby="my-title">
-      <h2 class="h2" id="my-title" style="margin-bottom: var(--s-3)">دوراتك</h2>
-      <div class="my-course">
-        <div><h3 class="h3">احترف نظام الماك</h3><p class="muted" style="font-size: var(--fs-small)">5 من 14 · آخر درس: السحب بثلاث أصابع</p></div>
-        <a class="toggle-btn" href="lesson.html?n=6" style="display:inline-flex;align-items:center;text-decoration:none">كمّل</a>
+      <h2 class="h2" id="my-title">دوراتك</h2>
+      <div class="card my-course">
+        <img src="assets/img/real/course-card-480.jpg" width="480" height="358" alt="" loading="lazy">
+        <div><h3 class="h3">احترف نظام الماك</h3><p>5 من 14 · الدرس الجاي: السحب بثلاث أصابع</p></div>
+        <a class="pill" href="lesson.html?n=6">كمّل</a>
       </div>
-      <div class="my-course">
-        <div><h3 class="h3">فاينال كت برو</h3><p class="muted" style="font-size: var(--fs-small)">قريباً. نبلغك على بريدك أول ما تنزل.</p></div>
-        <button class="toggle-btn" type="button" data-toggle aria-pressed="false" data-on="بنبلغك" data-off="بلّغني">بلّغني</button>
+      <div class="card my-course" data-fcp-card>
+        <img src="assets/img/real/fcp-card-800.jpg" width="480" height="358" alt="" loading="lazy">
+        <div><h3 class="h3">مونتاج فاينال كت برو</h3><p data-fcp-line>22 درس بالعربي، والدرس الأول مجاني</p></div>
+        <a class="pill ghost" href="fcp.html" data-fcp-go>اعرف أكثر</a>
       </div>
-      <div class="acct" style="margin-top: var(--s-5)">
+      <div class="acct">
         <span class="muted" data-acct-email dir="auto"></span>
         <button class="link" type="button" data-logout>تسجيل الخروج</button>
       </div>
     </section>
 
     <section aria-labelledby="map-title">
-      <h2 class="h2" id="map-title" style="margin-bottom: var(--s-3)">وين وصلت</h2>
-      <ol class="sec-status">
+      <h2 class="h2" id="map-title">وين وصلت</h2>
+      <ol class="card sec-status">
         <li class="done"><span class="ic" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span>تشغيل جهاز جديد وإعداده</span><small>تم</small></li>
         <li class="done"><span class="ic" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span>مدخل لنظام الماك</span><small>تم</small></li>
         <li class="done"><span class="ic" aria-hidden="true"><svg><use href="#i-check"/></svg></span><span>أهم 14 إعداد بعد الشراء</span><small>تم</small></li>
-        <li class="now"><span class="ic num" aria-hidden="true">4</span><span><b>الاختصارات</b></span><small>أنت هنا</small></li>
+        <li class="now"><span class="ic num" aria-hidden="true">4</span><span>الاختصارات</span><small>أنت هنا</small></li>
         <li><span class="ic num" aria-hidden="true">5</span><span>خفايا لا غنى عنها</span><small class="num">16:29</small></li>
         <li><span class="ic num" aria-hidden="true">6</span><span>سرعة جهازك</span><small class="num">8:08</small></li>
         <li><span class="ic num" aria-hidden="true">7</span><span>آلة الزمن</span><small class="num">6:45</small></li>
@@ -131,6 +131,6 @@
     <p>© 2026 يوسف الشمراني</p>
   </div>
 </footer>
-<script src="assets/js/app.js?v=fb6e9b773a" defer></script>
+<script src="assets/js/app.js?v=1aeb08eb98" defer></script>
 </body>
 </html>

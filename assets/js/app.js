@@ -3,21 +3,19 @@
   'use strict';
   var root = document.documentElement;
 
-  /* ---- theme: saved choice → system preference ---- */
+  /* ---- الوضع (2026-12-14): مثل الرئيسية، الداكن افتراضي والنهاري لمن يختاره. نفس المفتاح ya-theme ---- */
   var THEME_KEY = 'ya-theme';
   function savedTheme() { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } }
   function applyTheme(t) {
     root.dataset.theme = t;
     document.querySelectorAll('.theme-btn').forEach(function (b) {
-      b.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
-      b.setAttribute('aria-label', t === 'dark' ? 'التبديل للوضع النهاري' : 'التبديل للوضع الليلي');
+      b.setAttribute('aria-pressed', t === 'light' ? 'true' : 'false');
+      b.setAttribute('aria-label', t === 'light' ? 'التبديل للوضع الليلي' : 'التبديل للوضع النهاري');
     });
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = t === 'dark' ? '#0E1422' : '#FBFAF5';
+    if (meta) meta.content = t === 'light' ? '#F5F5F7' : '#0B0B0D';
   }
-  var mq = window.matchMedia('(prefers-color-scheme: dark)');
-  applyTheme(savedTheme() || (mq.matches ? 'dark' : 'light'));
-  mq.addEventListener && mq.addEventListener('change', function (e) { if (!savedTheme()) applyTheme(e.matches ? 'dark' : 'light'); });
+  applyTheme(savedTheme() === 'light' ? 'light' : 'dark');
   document.addEventListener('click', function (e) {
     var b = e.target.closest('.theme-btn'); if (!b) return;
     var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
@@ -102,7 +100,7 @@
   var bar = document.querySelector('.buy-bar');
   var anchor = document.querySelector('[data-buybar-anchor]');
   if (bar && anchor && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { bar.classList.toggle('show', !en[0].isIntersecting && en[0].boundingClientRect.top < 0); }).observe(anchor);
+    new IntersectionObserver(function (en) { var e = en[en.length - 1]; bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe(anchor);
   } else if (bar) { bar.classList.add('show'); }
 
   /* ---- حساب الطالب والدفع الحقيقي (2026-12-12): خادم قياس /v1/mac/* + ميسّر ----
@@ -123,7 +121,16 @@
     if (exp * 1000 < Date.now()) { lsSet('mac.auth', null); return null; }
     return a;
   };
-  var saveAuth = function (d) { lsSet('mac.auth', { token: d.token, email: d.email }); };   // قرار 2026-12-12: لا مدة اشتراك تُعرض
+  // دورة فاينال كت (2026-12-15): نفس الحساب، ورمزها في «fcp.auth». الدخول يرجّع رمز كل دورة يملكها، فنحفظ اللي وصل ونمسح الباقي
+  var fcpAuth = function () {
+    var a = lsGet('fcp.auth'); if (!a || !a.token) return null;
+    if ((+String(a.token).split('.')[1] || 0) * 1000 < Date.now()) { lsSet('fcp.auth', null); return null; }
+    return a;
+  };
+  var saveAuth = function (d) {   // قرار 2026-12-12: لا مدة اشتراك تُعرض
+    lsSet('mac.auth', d.token ? { token: d.token, email: d.email } : null);
+    lsSet('fcp.auth', d.fcpToken ? { token: d.fcpToken, email: d.email } : null);
+  };
   var dateAr = function (iso) { try { return new Date(iso).toLocaleDateString('ar-SA-u-nu-latn-ca-gregory', { year: 'numeric', month: 'long', day: 'numeric' }); } catch (e) { return String(iso).slice(0, 10); } };
   var uuid = function () { try { if (crypto.randomUUID) return crypto.randomUUID(); } catch (e) {} var b = crypto.getRandomValues(new Uint8Array(16)); b[6] = b[6] & 15 | 64; b[8] = b[8] & 63 | 128; var h = [].map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join(''); return h.slice(0, 8) + '-' + h.slice(8, 12) + '-' + h.slice(12, 16) + '-' + h.slice(16, 20) + '-' + h.slice(20); };
   // تصحيح أخطاء النطاق الشائعة في البريد (gmail.con ← gmail.com)
@@ -151,60 +158,76 @@
     { id: '14', r: 3, s: 8, d: 217, t: 'مسح نظام مونتيري' },
     { id: '15', r: 3, s: 8, d: 125, t: 'مسح نظام فنتورا' }
   ];
+  // وصف كل درس (نفس نصوص صفحة الدورة) — كان الوصف ثابتاً على الدرس 6 لكل الدروس
+  var DESCS = ["لحظة فتح الصندوق، وأول تشغيل، وكل شاشة في الإعداد الأولي", "شريط المهام والقوائم ولوحة المفاتيح، وأهم التطبيقات المجانية", "فايندر وترتيب الملفات والمجلدات بطريقة تريّحك", "الحماية وخزنة الملفات، والمظهر، ولوحة التعقب", "البطارية وشاشة القفل والمشاركة، وإعدادات تحفظ وقتك", "حركات لوحة التعقب واختصارات لوحة المفاتيح", "سبوتلايت واستبدال النص والتنقل بين التطبيقات", "توقيع الملفات وتعديلها، وتحويل الصور بدون برامج", "مركز التحكم والكتابة بأكثر من لغة", "تسجيل الشاشة بصوت الجهاز والمايك معاً", "تنظيف الجهاز ومعرفة وين راحت المساحة", "نسخة كاملة لجهازك، ونقلها لماك جديد بخطوات", "ترجّع الجهاز مثل المصنع، خطوة بخطوة", "مسح كل المحتوى والإعدادات في فنتورا"];
+  // دروس فاينال كت: نفس الصفحة ونفس الكود، بإعدادات الدورة (fcp-lesson.html، عامل fcp-videos، رمز fcp.auth)
+  var FCP_LESSONS = [{"id":"01","r":2,"s":1,"d":323.5,"t":"الفيلم اللي بنسويه، وتجهيز ملفات التدريب","desc":"تشوف الفيلم كامل، وتنزّل ملفاته، وتفتح أول مكتبة","img":"thumb-learn"},{"id":"02","r":2,"s":1,"d":314,"t":"تنزيل المقاطع على الخط الزمني","desc":"المعاينة السريعة، والسحب، واختصار حرف E","img":"thumb-cuts"},{"id":"03","r":2,"s":1,"d":376,"t":"القص وترتيب اللقطات","desc":"تقص بالاختصار، وتحذف الزايد، وترتب المشاهد","img":"thumb-cuts"},{"id":"04","r":2,"s":1,"d":444,"t":"الموسيقى والقص على الإيقاع","desc":"كل لقطة تبدأ مع ضربة في الموسيقى","img":"thumb-cuts"},{"id":"05","r":2,"s":1,"d":288,"t":"لقطة الحركة على ضربة الموسيقى","desc":"تركّب لقطة سريعة في مكانها من الإيقاع","img":"thumb-cuts"},{"id":"06","r":2,"s":1,"d":383.41,"t":"العناوين","desc":"عنوان للمكان من القوالب الجاهزة، وتعديله","img":"thumb-learn"},{"id":"07","r":2,"s":1,"d":235,"t":"صورة داخل صورة، دائرية ومربعة","desc":"تحط وجهك فوق الشرح، وتحرّكه وتغيّر شكله","img":"thumb-learn"},{"id":"08","r":2,"s":1,"d":305.37,"t":"المؤثرات الصوتية","desc":"مؤثرات فاينال كت الجاهزة، ووين تحطها","img":"thumb-learn"},{"id":"09","r":2,"s":1,"d":168,"t":"التصدير والمشاركة","desc":"إعدادات التصدير الصحيحة ليوتيوب وللجهاز","img":"thumb-learn"},{"id":"10","r":2,"s":2,"d":124,"t":"دمج صوت المايك مع صوت الكاميرا","desc":"تزامن الصوت الخارجي، وتلغي صوت الكاميرا الضعيف","img":"thumb-voice"},{"id":"11","r":2,"s":2,"d":349,"t":"تنظيف الصوت من الضجيج","desc":"تشيل الطقطقة وهمهمة الغرفة، وتعزل صوتك","img":"thumb-voice"},{"id":"12","r":2,"s":2,"d":363,"t":"ذبذبات الصوت والقوالب الجاهزة","desc":"المعادل الصوتي، وصوت أدفى وأوضح","img":"thumb-voice"},{"id":"13","r":2,"s":3,"d":312.04,"t":"منهجية تصحيح الألوان وتجهيز العارض","desc":"الخطوات الأربع بالترتيب، وتجهيز العارض وعجلات الألوان","img":"lesson-13"},{"id":"14","r":2,"s":3,"d":464.36,"t":"النطاق الديناميكي وتوازن الأبيض ولون البشرة","desc":"تضبط الإضاءة والظلال، وتوازن الأبيض، وتعدّل لون البشرة","img":"lesson-14"},{"id":"15","r":2,"s":3,"d":478.87,"t":"عجلات الألوان وقراءة العارض","desc":"تقرأ ألوان الصورة قبل ما تعدّلها","img":"lesson-15"},{"id":"16","r":2,"s":3,"d":402.31,"t":"لقطة اللوق، التسوية يدوياً مع قناع البشرة","desc":"تفك ألوان لقطة اللوق المضغوطة، وتعدّل البشرة بقناع","img":"lesson-16"},{"id":"17","r":2,"s":3,"d":148.04,"t":"تحويل اللوق بجدول الألوان","desc":"تحوّل اللوق للألوان العادية بجدول جاهز، وتكمل عليه","img":"lesson-17"},{"id":"18","r":2,"s":3,"d":408.19,"t":"منحنيات الألوان على لقطة ثانية","desc":"تصلّح لقطة فيها زرقة قوية بمنحنيات الألوان","img":"lesson-18"},{"id":"19","r":2,"s":3,"d":373.77,"t":"لوحة الألوان ولون البشرة","desc":"تضبط الإضاءة بلوحة الألوان، وتعدّل ميل لون البشرة","img":"lesson-19"},{"id":"20","r":2,"s":3,"d":187.17,"t":"إنقاذ لقطة إضاءتها عالية","desc":"تنزّل الإضاءة العالية، وتعرف وش يرجع منها ووش ما يرجع","img":"lesson-20"},{"id":"21","r":2,"s":3,"d":448.95,"t":"الاستمرارية بين اللقطات","desc":"تطابق ألوان لقطتين بنافذة المقارنة","img":"lesson-21"},{"id":"22","r":2,"s":3,"d":464.83,"t":"التعديل الإبداعي بالأقنعة","desc":"تضوّي الوجه، وتغيّر لون الشجر بقناع لوني","img":"lesson-22"}];
   var lessonPlayer = document.querySelector('.lesson-layout .player');
   if (lessonPlayer) {
+    var FCPC = !!document.querySelector('.lesson-layout[data-course="fcp"]');
+    var C = FCPC
+      ? { L: FCP_LESSONS, base: 'https://fcp-videos.yousefalshamrani.workers.dev/', page: 'fcp-lesson.html', home: 'fcp.html', co: 'checkout.html?c=fcp', price: '190', name: 'مونتاج فاينال كت برو', pitch: '22 درس تركّب فيها فيلمك من لقطات خام.', lockP: '22 درس بجودة 4K. الدرس الأول مجاني.', done: 'fcp-course-done', a: fcpAuth(), img: function (x) { return 'assets/img/fcp/' + x.img + '-960.jpg'; }, end: 'fcp.html', endT: 'رجوع لصفحة الدورة', endImg: 'assets/img/fcp/thumb-learn-960.jpg' }
+      : { L: LESSONS, base: VIDEO_BASE, page: 'lesson.html', home: 'course.html', co: 'checkout.html', price: '99', name: 'احترف نظام الماك', pitch: '14 درس تخليك تتعامل مع الماك بثقة.', lockP: '14 درس بجودة 4K. الدرس الأول مجاني.', done: 'mac-course-done', a: auth(), img: function (x) { return 'assets/img/real/lesson-' + x.id + '-960.jpg'; }, end: 'dashboard.html', endT: 'رجوع للوحتك', endImg: 'assets/img/real/course-card-480.jpg' };
+    var LL = C.L;
     var mm = function (s) { return Math.floor(s / 60) + ':' + String(Math.round(s % 60)).padStart(2, '0'); };
     var q = parseInt(new URLSearchParams(location.search).get('n'), 10);
-    var N = q >= 1 && q <= LESSONS.length ? q : 1, L = LESSONS[N - 1];
-    var inSec = LESSONS.filter(function (x) { return x.s === L.s; });
+    var N = q >= 1 && q <= LL.length ? q : 1, L = LL[N - 1];
+    var inSec = LL.filter(function (x) { return x.s === L.s; });
     var set = function (sel, fn) { var el = document.querySelector(sel); if (el) fn(el); };
-    var DONE_KEY = 'mac-course-done';
+    var DONE_KEY = C.done;
     var done = {}; try { done = JSON.parse(localStorage.getItem(DONE_KEY) || '{}'); } catch (e) {}
     // القفل (2026-12-12): الدرس 1 مفتوح للكل، والباقي برمز الدخول (خادم الفيديو يرفض بدونه)
-    var A = auth(), FREE = L.id === '01';
-    lessonPlayer.dataset.src = VIDEO_BASE + (FREE || !A ? '' : 't/' + A.token + '/') + L.id + '/r' + L.r + '/master.m3u8';
+    var A = C.a, FREE = L.id === '01';
+    lessonPlayer.dataset.src = C.base + (FREE || !A ? '' : 't/' + A.token + '/') + L.id + '/r' + L.r + '/master.m3u8';
     if (!FREE && !A) {
       lessonPlayer.dataset.locked = '1'; lessonPlayer.classList.add('locked');
       var lo = document.createElement('div'); lo.className = 'lock-over';
-      lo.innerHTML = '<svg aria-hidden="true"><use href="#i-lock"/></svg><h2 class="h3">هذا الدرس للمشتركين</h2><p>14 درس بجودة 4K. الدرس الأول مجاني.</p>' +
-        '<a class="btn btn-primary" href="checkout.html">اشترك · 99 ر.س</a><a class="link" href="dashboard.html?next=' + encodeURIComponent('lesson.html?n=' + N) + '">عندي حساب، أدخل</a>';
+      lo.innerHTML = '<svg aria-hidden="true"><use href="#i-lock"/></svg><h2 class="h3">هذا الدرس للمشتركين</h2><p>' + C.lockP + '</p>' +
+        '<a class="btn btn-primary" href="' + C.co + '">اشترك · ' + C.price + ' ر.س</a><a class="link" href="dashboard.html?next=' + encodeURIComponent(C.page + '?n=' + N) + '">عندي حساب، أدخل</a>';
       lessonPlayer.appendChild(lo);
     }
     if (!A) {
+      set('.lesson-head .icon-link', function (a) { a.href = C.home; a.setAttribute('aria-label', 'رجوع إلى صفحة الدورة'); });
       set('.lesson-nav', function (nav) {
         var b = document.createElement('div'); b.className = 'buy-strip';
-        b.innerHTML = '<p><b>' + (FREE ? 'عجبك الدرس؟' : 'الدورة كاملة') + '</b> 14 درس تخليك تتعامل مع الماك بثقة.</p><a class="btn btn-primary" href="checkout.html">اشترك · 99 ر.س</a>';
+        b.innerHTML = '<p><b>' + (FREE ? 'عجبك الدرس؟' : 'الدورة كاملة') + '</b> ' + C.pitch + '</p><a class="btn btn-primary" href="' + C.co + '">اشترك · ' + C.price + ' ر.س</a>';
         nav.parentNode.insertBefore(b, nav);
       });
       document.querySelectorAll('.outline a[data-n]').forEach(function (a) { if (+a.dataset.n > 1) a.classList.add('is-locked'); });
     }
     lessonPlayer.dataset.duration = L.d;
-    set('.lesson-layout video', function (v) { v.poster = 'assets/img/real/lesson-' + L.id + '-960.jpg'; v.setAttribute('aria-label', 'فيديو الدرس: ' + L.t); });
+    set('.lesson-layout video', function (v) { v.poster = C.img(L); v.setAttribute('aria-label', 'فيديو الدرس: ' + L.t); });
     set('[data-total]', function (el) { el.textContent = mm(L.d); });
-    set('[data-l-count]', function (el) { el.textContent = N + ' من ' + LESSONS.length; });
+    set('[data-l-count]', function (el) { el.textContent = N + ' من ' + LL.length; });
     set('[data-l-kicker]', function (el) { el.textContent = 'القسم ' + L.s + ' · الدرس ' + (inSec.indexOf(L) + 1) + ' من ' + inSec.length; });
     set('[data-l-title]', function (el) { el.textContent = L.t; });
-    document.title = L.t + ' · احترف نظام الماك';
+    set('[data-l-desc]', function (el) { el.textContent = L.desc || DESCS[N - 1] || ''; });
+    document.title = L.t + ' · ' + C.name;
     set('[data-l-task]', function (el) { if (L.task) el.querySelector('[data-l-task-text]').textContent = L.task; else el.hidden = true; });
-    set('[data-l-next]', function (el) { if (N < LESSONS.length) el.href = 'lesson.html?n=' + (N + 1); else { el.href = 'dashboard.html'; el.firstChild.textContent = 'رجوع للوحتك '; } });
-    set('[data-l-prev]', function (el) { if (N > 1) el.href = 'lesson.html?n=' + (N - 1); else el.hidden = true; });
+    set('[data-l-next]', function (el) {
+      var X = LL[N], img = el.querySelector('[data-l-next-img]'), k = el.querySelector('[data-l-next-k]'), tt = el.querySelector('[data-l-next-title]'), du = el.querySelector('[data-l-next-dur]');
+      if (X) { el.href = C.page + '?n=' + (N + 1); if (img) img.src = C.img(X); if (tt) tt.textContent = X.t; if (du) du.textContent = mm(X.d); }
+      else { el.href = C.end; if (k) k.textContent = 'خلّصت آخر درس'; if (tt) tt.textContent = C.endT; if (du) du.hidden = true; if (img) img.src = C.endImg; }
+    });
+    set('[data-l-prev]', function (el) { if (N > 1) el.href = C.page + '?n=' + (N - 1); else el.hidden = true; });
     var CHECK = '<svg><use href="#i-check"/></svg>';
     var paintOutline = function () {
       document.querySelectorAll('.outline a[data-n]').forEach(function (a) {
-        var n = +a.dataset.n, x = LESSONS[n - 1], ic = a.querySelector('.ic');
+        var n = +a.dataset.n, x = LL[n - 1], ic = a.querySelector('.ic');
         var isDone = !!done[x.id];
         a.classList.toggle('done', isDone);
         if (n === N) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         ic.className = isDone ? 'ic' : 'ic num'; ic.innerHTML = isDone ? CHECK : String(n);
+        var tm = a.querySelector('time'); if (tm) tm.textContent = mm(x.d);   // نفس مصدر أوقات الأقسام
       });
       document.querySelectorAll('.outline details').forEach(function (det, i) {
-        var list = LESSONS.filter(function (x) { return x.s === i + 1; });
+        var list = LL.filter(function (x) { return x.s === i + 1; });
         var small = det.querySelector('summary small');
         var allDone = list.every(function (x) { return done[x.id]; });
         if (i + 1 === L.s) det.open = true;
         if (!small) return;
         if (allDone) { small.className = ''; small.textContent = 'تم'; }
-        else if (i + 1 === L.s && list.length > 1) { small.className = 'num'; small.textContent = (list.indexOf(L) + 1) + ' من ' + list.length; }
+        else if (i + 1 === L.s) { small.className = ''; small.textContent = 'أنت هنا'; }
         else { small.className = 'num'; small.textContent = mm(list.reduce(function (a, x) { return a + x.d; }, 0)); }
       });
     };
@@ -235,7 +258,7 @@
     };
     var fail = function () {
       player.classList.remove('loading');
-      if (!player.querySelector('.err')) { var e = document.createElement('p'); e.className = 'err'; if (/\/t\//.test(player.dataset.src || '')) { e.innerHTML = 'ما قدرنا نشغّل الدرس. لو انتهت جلستك <a href="dashboard.html?next=' + encodeURIComponent(location.pathname.split('/').pop() + location.search) + '">ادخل من جديد</a>.'; } else e.textContent = 'تعذّر تشغيل الفيديو. حدّث الصفحة وجرّب مرة ثانية.'; player.appendChild(e); }
+      if (!player.querySelector('.err')) { var e = document.createElement('p'); e.className = 'err'; if (/\/t\//.test(player.dataset.src || '')) { e.innerHTML = 'ما قدرنا نشغّل الدرس. لو انتهت جلستك <a href="dashboard.html?relogin=1&amp;next=' + encodeURIComponent(location.pathname.split('/').pop() + location.search) + '">ادخل من جديد</a>.'; } else e.textContent = 'تعذّر تشغيل الفيديو. حدّث الصفحة وجرّب مرة ثانية.'; player.appendChild(e); }
     };
     var load = function () {
       if (player.dataset.locked) return Promise.resolve();
@@ -249,11 +272,11 @@
         s.onload = function () {
           if (!window.Hls || !Hls.isSupported()) { fail(); return; }
           var hls = new Hls({ capLevelToPlayerSize: true, startLevel: -1 });
-          var lastRecover = 0;
+          var lastRecover = 0, netTries = 0;
           hls.on(Hls.Events.ERROR, function (ev, data) {
             if (!data.fatal) return;
             if (data.type === Hls.ErrorTypes.MEDIA_ERROR && Date.now() - lastRecover > 5000) { lastRecover = Date.now(); hls.recoverMediaError(); }
-            else if (data.type === Hls.ErrorTypes.NETWORK_ERROR) { hls.startLoad(); }
+            else if (data.type === Hls.ErrorTypes.NETWORK_ERROR && ++netTries <= 3) { hls.startLoad(); }
             else { hls.destroy(); fail(); }
           });
           hls.loadSource(src); hls.attachMedia(video); res();
@@ -296,7 +319,7 @@
       else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen(); // iPhone
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === ' ' && !/INPUT|TEXTAREA|BUTTON|A|SUMMARY/.test(document.activeElement.tagName)) { e.preventDefault(); toggle(); }
+      if (e.key === ' ' && !/^(INPUT|TEXTAREA|BUTTON|A|SUMMARY|SELECT)$/.test(document.activeElement.tagName)) { e.preventDefault(); toggle(); }
     });
     render();
   }
@@ -304,6 +327,24 @@
   var form = document.getElementById('checkout');
   if (form) {
     var Q = new URLSearchParams(location.search), T = Q.get('t') || '';
+    // الدورة (2026-12-15): ?c=fcp لفاينال كت. بعد آبل باي أو 3D Secure ترجع الصفحة بلا ?c، فنعرفها من سجل الدفعة المحفوظ
+    var PROD = Q.get('c') === 'fcp' ? 'fcp' : 'mac';
+    if (PROD === 'mac' && Q.get('id')) { var fp0 = lsGet('fcp.pay'); if (fp0 && fp0.id === Q.get('id')) PROD = 'fcp'; }
+    var PI = PROD === 'fcp'
+      ? { price: 190, name: 'مونتاج فاينال كت برو', desc: 'دورة مونتاج فاينال كت برو', meta: 'FCP', pay: 'fcp.pay', a: fcpAuth, first: 'fcp-lesson.html?n=1', home: 'fcp.html', q: '?c=fcp', wa: 'دفعت لدورة فاينال كت وما اكتمل التأكيد' }
+      : { price: 99, name: 'احترف نظام الماك', desc: 'دورة احترف نظام الماك', meta: 'MAC', pay: 'mac.pay', a: auth, first: 'lesson.html?n=1', home: 'course.html', q: '', wa: 'دفعت لدورة الماك وما اكتمل التأكيد' };
+    if (PROD === 'fcp') {   // ملخص الطلب لفاينال كت (الصفحة نفسها، النصوص تتبدل)
+      document.title = 'الدفع · مونتاج فاينال كت برو';
+      var st = document.getElementById('sum-title'); if (st) st.textContent = PI.name;
+      var sm0 = document.querySelector('.sum-meta'); if (sm0) sm0.innerHTML = '<span class="num">22</span> درس · <span class="num">123</span> دقيقة · بالعربي';
+      var si = document.querySelector('.sum-img img'); if (si) { si.src = 'assets/img/fcp/thumb-learn-960.jpg'; si.width = 960; si.height = 540; }
+      var cl = document.querySelector('.co-line:not(.co-disc) span:last-child'); if (cl) cl.innerHTML = '<span class="num">190</span> ر.س';
+      document.querySelectorAll('[data-total]').forEach(function (el) { if (el.hasAttribute('data-big')) el.innerHTML = '190<small> ر.س</small>'; else el.textContent = '190 ر.س'; });
+      var mn = document.querySelector('.co-mini span'); if (mn) mn.textContent = PI.name;
+      var cp = document.querySelector('.co-proof'); if (cp) cp.hidden = true;
+      var rl = document.querySelector('.consent a[href="course.html#refund"]'); if (rl) rl.href = 'fcp.html#refund';
+      var wl = document.querySelector('[data-pay-off] a'); if (wl) wl.href = WA + encodeURIComponent('أبغى أشترك في دورة فاينال كت');
+    }
     var promoEl = form.querySelector('#promo'), promoMsg = document.getElementById('promo-msg');
     var mount = form.querySelector('[data-pay-mount]'), wait = form.querySelector('[data-pay-wait]'), off = form.querySelector('[data-pay-off]');
     var result = document.getElementById('co-result'), title = document.querySelector('[data-co-title]');
@@ -320,7 +361,10 @@
     var tog = form.querySelector('[data-promo-toggle]'), wrap = document.getElementById('promo-wrap');
     tog.addEventListener('click', function () { wrap.hidden = !wrap.hidden; tog.setAttribute('aria-expanded', String(!wrap.hidden)); if (!wrap.hidden) promoEl.focus(); });
     var paintTotal = function () {
-      document.querySelectorAll('[data-total]').forEach(function (el) { el.textContent = money(quote.total); });
+      document.querySelectorAll('[data-total]').forEach(function (el) {
+        if (el.hasAttribute('data-big')) { el.textContent = money(quote.total).replace(' ر.س', ''); var sm = document.createElement('small'); sm.textContent = ' ر.س'; el.appendChild(sm); }
+        else el.textContent = money(quote.total);
+      });
       var line = document.querySelector('[data-disc-line]');
       if (line) { line.hidden = !quote.promo; if (quote.promo) { line.querySelector('[data-disc-code]').textContent = quote.promo; line.querySelector('[data-disc-amt]').textContent = '− ' + money(Math.round((quote.price - quote.total) * 100) / 100); } }
     };
@@ -349,15 +393,15 @@
         wait.hidden = true;
         try {
           Moyasar.init({
-            element: '#mysr', language: 'ar', amount: quote.amount, currency: 'SAR', description: 'دورة احترف نظام الماك', given_id: gid,
-            publishable_api_key: quote.pk, callback_url: location.origin + location.pathname, metadata: { product: 'MAC' },
+            element: '#mysr', language: 'ar', amount: quote.amount, currency: 'SAR', description: PI.desc, given_id: gid,
+            publishable_api_key: quote.pk, callback_url: location.origin + location.pathname, metadata: { product: PI.meta },
             methods: ['applepay', 'creditcard'], supported_networks: ['mada', 'visa', 'mastercard'],
             apple_pay: { country: 'SA', label: 'Yousef Alshamrani', validate_merchant_url: 'https://api.moyasar.com/v1/applepay/initiate' },
             // قبل إنشاء الدفع عند ميسّر (بعد Face ID أو زر البطاقة): نسجّل العملية عندنا بنفس الرقم والمبلغ، بلا أي بيانات من العميل
             on_initiating: async function () {
               try {
-                var r = await macPost('/v1/mac/start', { id: gid, promo: quote.promo || '', t: T });
-                if (r && r.id === gid && r.amount === quote.amount) { lsSet('mac.pay', { id: gid, at: Date.now() }); return {}; }
+                var r = await macPost('/v1/mac/start', { id: gid, promo: quote.promo || '', t: T, product: PROD });
+                if (r && r.id === gid && r.amount === quote.amount) { lsSet(PI.pay, { id: gid, at: Date.now() }); return {}; }
                 promoMsg.textContent = (r && r.error) || 'تعذّر بدء الدفع الآن، ما خُصم شيء.'; promoMsg.className = 'hint bad';
               } catch (e) { promoMsg.textContent = 'تعذّر الاتصال، ما خُصم شيء. جرّب مرة ثانية.'; promoMsg.className = 'hint bad'; }
               wrap.hidden = false; return false;
@@ -369,7 +413,7 @@
       });
     };
     var getQuote = function (promo) {
-      return macPost('/v1/mac/quote', { promo: promo || '', t: T }).then(function (d) {
+      return macPost('/v1/mac/quote', { promo: promo || '', t: T, product: PROD }).then(function (d) {
         if (d._s !== 200) { showOff(); return null; }
         quote = d; paintTotal(); return d;
       }).catch(function () { showOff(); return null; });
@@ -389,7 +433,7 @@
     form.addEventListener('submit', function (e) { e.preventDefault(); });
 
     // بعد الدفع
-    var show = function (html) { form.hidden = true; document.querySelector('.co-mini').hidden = true; result.innerHTML = html; result.hidden = false; result.focus(); };
+    var show = function (html) { form.hidden = true; document.querySelector('.co-mini').hidden = true; var ld = document.querySelector('.co-lede'); if (ld) ld.hidden = true; result.innerHTML = html; result.hidden = false; result.focus(); };
     var tick = function () { var t = document.getElementById('t-tick'); return '<span class="tick" aria-hidden="true">' + (t ? t.innerHTML : '') + '</span>'; };
     var confirmPay = function (id, tries) {
       if (!tries) { title.textContent = 'نتأكد من الدفع'; show('<p class="muted">لحظات، نتأكد من وصول المبلغ…</p>'); }
@@ -402,13 +446,13 @@
       }).catch(function () { if (tries < 8) setTimeout(function () { confirmPay(id, tries + 1); }, 2500); else problem('تعذّر الاتصال. حدّث الصفحة بعد شوي.'); });
     };
     var paid = function (d) {
-      title.textContent = 'تم الدفع، مبروك.';
+      title.textContent = 'مبروك، الدورة صارت لك.';
       // الملخص يعرض المبلغ اللي دفعه فعلاً (من الخادم، حتى لو رجعت الصفحة بعد آبل باي أو 3D Secure)، وبلا سطر الاسترجاع
-      if (typeof d.total === 'number') { quote = { price: 99, total: d.total, promo: d.promo || null }; paintTotal(); }
+      if (typeof d.total === 'number') { quote = { price: PI.price, total: d.total, promo: d.promo || null }; paintTotal(); }
       var rf = document.querySelector('[data-refund]'); if (rf) rf.hidden = true;
       if (d.needAccount || d.needPass) {
         var a0 = auth(), em0 = d.email || (a0 && a0.email) || '';
-        show(tick() + '<h2 class="h2">الدورة صارت لك.</h2><p class="muted">باقي خطوة: ' + (d.needAccount ? 'اكتب بريدك واختر كلمة مرور، فيهم تدخل لدروسك من أي جهاز.' : 'اختر كلمة المرور اللي تدخل فيها.') + '</p>' +
+        show(tick() + '<h2 class="h2">باقي خطوة وحدة</h2><p class="muted">' + (d.needAccount ? 'اكتب بريدك واختر كلمة مرور، فيهم تدخل لدروسك من أي جهاز.' : 'اختر كلمة المرور اللي تدخل فيها.') + '</p>' +
           '<form id="setpass" class="form" novalidate style="margin-top: var(--s-4)">' +
           '<div class="field"><label for="s-email">بريدك الإلكتروني</label><input class="input" id="s-email" type="email" dir="ltr" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required aria-describedby="s-ehint" value="' + esc(em0) + '"' + (d.needAccount ? '' : ' readonly') + '><p class="hint" id="s-ehint" aria-live="polite"></p></div>' +
           '<div class="field"><label for="s-pass">كلمة المرور</label><input class="input" id="s-pass" type="password" dir="ltr" autocomplete="new-password" minlength="8" required aria-describedby="s-hint"><p class="hint" id="s-hint">8 أحرف أو أكثر.</p></div>' +
@@ -429,31 +473,40 @@
           if (p1 !== p2) { msg.textContent = 'كلمتا المرور مو متطابقتين.'; msg.className = 'hint bad'; return; }
           msg.textContent = 'لحظات…'; msg.className = 'hint';
           macPost('/v1/mac/setup', { id: d.id, email: se.value.trim().toLowerCase(), password: p1 }).then(function (r) {
-            if (r.ok) { saveAuth(r); lsSet('mac.pay', null); location.href = 'lesson.html?n=1'; return; }
-            if (r.login) { lsSet('mac.pay', null); location.href = 'dashboard.html'; return; }
+            if (r.ok) { saveAuth(r); lsSet(PI.pay, null); location.href = PI.first; return; }
+            if (r.login) { lsSet(PI.pay, null); location.href = 'dashboard.html'; return; }
             if (r.field === 'email') { sh.textContent = r.error; sh.className = 'hint bad'; se.setAttribute('aria-invalid', 'true'); msg.textContent = ''; se.focus(); return; }
             msg.textContent = r.error || 'تعذّر الحفظ، جرّب مرة ثانية.'; msg.className = 'hint bad';
           }).catch(function () { msg.textContent = 'تعذّر الاتصال، جرّب مرة ثانية.'; msg.className = 'hint bad'; });
         });
       } else {
-        lsSet('mac.pay', null);
+        lsSet(PI.pay, null);
         show(tick() + '<h2 class="h2">تم الدفع.</h2><p class="muted">الدورة على حسابك' + (d.email ? ' <bdi dir="ltr">' + esc(d.email) + '</bdi>' : '') + '. ادخل ببريدك وكلمة المرور.</p><a class="btn btn-primary" href="dashboard.html" style="margin-top: var(--s-4)">ادخل لدروسك</a>');
       }
     };
     var failed = function (d) {
       title.textContent = 'ما تمت العملية';
-      show('<h2 class="h2">ما اكتمل الدفع</h2><p class="muted">رفض البنك العملية أو أُلغيت، وما خُصم منك شيء.' + (d.message ? '<br>رد البنك: ' + esc(d.message) : '') + '</p><a class="btn btn-primary" href="checkout.html' + (T ? '?t=' + encodeURIComponent(T) : '') + '" style="margin-top: var(--s-4)">حاول مرة ثانية</a>');
+      show('<h2 class="h2">ما اكتمل الدفع</h2><p class="muted">رفض البنك العملية أو أُلغيت، وما خُصم منك شيء.' + (d.message ? '<br>رد البنك: ' + esc(d.message) : '') + '</p><a class="btn btn-primary" href="checkout.html' + (PI.q || (T ? '?' : '')) + (T ? (PI.q ? '&' : '') + 't=' + encodeURIComponent(T) : '') + '" style="margin-top: var(--s-4)">حاول مرة ثانية</a>');
     };
     var problem = function (m) {
       title.textContent = 'نتأكد من الدفع';
-      show('<p>' + esc(m || 'صار خطأ.') + '</p><div class="row" style="display:flex;gap:var(--s-2);flex-wrap:wrap;margin-top:var(--s-4)"><button class="btn btn-primary" type="button" onclick="location.reload()">حدّث الصفحة</button><a class="btn btn-ghost" href="' + WA + encodeURIComponent('دفعت لدورة الماك وما اكتمل التأكيد') + '" target="_blank" rel="noopener">كلّم يوسف</a></div>');
+      show('<p>' + esc(m || 'صار خطأ.') + '</p><div class="row" style="display:flex;gap:var(--s-2);flex-wrap:wrap;margin-top:var(--s-4)"><button class="btn btn-primary" type="button" onclick="location.reload()">حدّث الصفحة</button><a class="btn btn-ghost" href="' + WA + encodeURIComponent(PI.wa) + '" target="_blank" rel="noopener">كلّم يوسف</a></div>');
     };
 
-    var rid = Q.get('id'), last = lsGet('mac.pay');
-    if (rid) { try { history.replaceState(null, '', location.pathname + (T ? '?t=' + encodeURIComponent(T) : '')); } catch (e) {} confirmPay(rid, 0); }
+    var rid = Q.get('id'), last = lsGet(PI.pay), me = PI.a();
+    if (!rid && me && !(last && last.id)) {
+      title.textContent = 'الدورة عندك.';
+      show('<p class="muted">أنت مشترك' + (me.email ? ' بالبريد <bdi dir="ltr">' + esc(me.email) + '</bdi>' : '') + '، وما تحتاج تدفع مرة ثانية.</p><a class="btn btn-primary" href="' + (PROD === 'fcp' ? PI.first : 'dashboard.html') + '" style="margin-top: var(--s-4)">ادخل لدروسك</a>');
+    } else if (rid) { try { history.replaceState(null, '', location.pathname + (PI.q || (T ? '?' : '')) + (T ? (PI.q ? '&' : '') + 't=' + encodeURIComponent(T) : '')); } catch (e) {} confirmPay(rid, 0); }
     else if (last && last.id && Date.now() - last.at < 3 * 864e5) {
       // دفع سابق ما تأكد (سكّر الصفحة قبل الرجوع): نسأل عنه مرة، ولو ما اكتمل نعرض النموذج عادي
-      macPost('/v1/mac/confirm', { id: last.id }).then(function (d) { if (d.status === 'paid') paid(d); else { lsSet('mac.pay', null); getQuote('').then(function (q) { if (q) render(); }); } })
+      macPost('/v1/mac/confirm', { id: last.id }).then(function (d) {
+        if (d.status === 'paid') return paid(d);
+        // «pending» تجي أيضاً لدفعة بدأها وما كمّلها، فما نوقفه عن الشراء؛ بس ما نمسح السجل إلا لو فشلت أو ما لها وجود،
+        // عشان لو اكتملت لاحقاً (3D Secure متأخر) تطلع له «مبروك» في زيارته الجاية بدل ما تضيع
+        if (d.status === 'failed' || d._s === 404) lsSet(PI.pay, null);
+        getQuote('').then(function (q) { if (q) render(); });
+      })
         .catch(function () { getQuote('').then(function (q) { if (q) render(); }); });
     } else getQuote('').then(function (q) { if (q) render(); });
   }
@@ -462,11 +515,17 @@
   var loginForm = document.getElementById('login');
   var authIn = document.querySelector('[data-auth-in]'), authOut = document.querySelector('[data-auth-out]');
   if (authIn && authOut) {
+    if (new URLSearchParams(location.search).get('relogin')) { lsSet('mac.auth', null); lsSet('fcp.auth', null); }
+    // درس فاينال كت اللي يكمّل منه (أول درس ما خلّصه)
+    var fcpResume = function () { var dn = lsGet('fcp-course-done') || {}; for (var i = 0; i < FCP_LESSONS.length; i++) if (!dn[FCP_LESSONS[i].id]) return 'fcp-lesson.html?n=' + (i + 1); return 'fcp-lesson.html?n=1'; };
     var paintAuth = function () {
-      var a = auth();
+      var a = auth(), f = fcpAuth(), nx = new URLSearchParams(location.search).get('next');
+      if (nx && /^(fcp-)?lesson\.html\?n=\d{1,2}$/.test(nx) && (nx.indexOf('fcp-') === 0 ? f : a)) { location.replace(nx); return; }
+      if (!a && f) { location.replace(fcpResume()); return; }   // مشترك فاينال كت فقط: اللوحة للماك، فيروح لدروسه
       authIn.hidden = !a; authOut.hidden = !!a;
       var se = document.querySelector('[data-acct-email]'); if (se && a && a.email) se.textContent = a.email;
-      if (a) { var nx = new URLSearchParams(location.search).get('next'); if (nx && /^lesson\.html\?n=\d{1,2}$/.test(nx)) location.replace(nx); }
+      var fc = document.querySelector('[data-fcp-card]');
+      if (fc && f) { fc.querySelector('[data-fcp-line]').textContent = 'دورتك · كمّل من وين وقفت'; var go = fc.querySelector('[data-fcp-go]'); go.href = fcpResume(); go.textContent = 'كمّل'; }
     };
     paintAuth();
     loginForm.addEventListener('submit', function (e) {
@@ -480,8 +539,12 @@
       }).catch(function () { msg.textContent = 'تعذّر الاتصال، جرّب مرة ثانية.'; msg.className = 'hint bad'; });
     });
     var lo = document.querySelector('[data-logout]');
-    if (lo) lo.addEventListener('click', function () { lsSet('mac.auth', null); paintAuth(); window.scrollTo(0, 0); });
+    if (lo) lo.addEventListener('click', function () { lsSet('mac.auth', null); lsSet('fcp.auth', null); paintAuth(); window.scrollTo(0, 0); });
   }
+  /* ---- عدّاد الطلاب (نفس الرئيسية): 340 من تيتشبل + المشترين من الموقع؛ لو تعذّر يبقى 340 ---- */
+  var studs = document.querySelectorAll('[data-students]');
+  if (studs.length) fetch(MAC_API + '/v1/mac/students').then(function (r) { return r.json(); }).then(function (d) { var n = 340 + (+d.students || 0); if (n > 340) studs.forEach(function (el) { el.textContent = n; }); }).catch(function () {});
+
   /* ---- فيديو HLS عام (مقدمة صفحة الدورة) — 2026-12-11 ---- */
   document.querySelectorAll('video[data-hls]').forEach(function (v) {
     var ready = false;
@@ -515,6 +578,14 @@
       var st = document.querySelectorAll('.stats .stat b'); var left = LESSONS.filter(function (x) { return !dn[x.id]; });
       if (st.length === 3) { st[0].textContent = cnt; st[1].textContent = left.length; st[2].textContent = Math.round(left.reduce(function (a, x) { return a + x.d; }, 0) / 60); }
       var mc = document.querySelector('.my-course p'); if (mc) mc.textContent = cnt + ' من ' + LESSONS.length + ' · الدرس الجاي: ' + NL.t;
+      var secT = function (n) { var t = LESSONS.filter(function (x) { return x.s === n; }).reduce(function (a, x) { return a + x.d; }, 0); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
+      document.querySelectorAll('.sec-status li').forEach(function (li, i) {
+        var n = i + 1, secL = LESSONS.filter(function (x) { return x.s === n; }), isDone = secL.every(function (x) { return dn[x.id]; }), isNow = !isDone && NL.s === n;
+        var ic = li.querySelector('.ic'), sm = li.querySelector('small');
+        li.className = isDone ? 'done' : isNow ? 'now' : '';
+        if (ic) { ic.className = isDone ? 'ic' : 'ic num'; if (isDone) ic.innerHTML = '<svg><use href="#i-check"/></svg>'; else ic.textContent = n; }
+        if (sm) { sm.className = isDone || isNow ? '' : 'num'; sm.textContent = isDone ? 'تم' : isNow ? 'أنت هنا' : secT(n); }
+      });
       var pb = document.querySelector('.continue .progress'); if (pb) { pb.setAttribute('aria-valuenow', cnt); pb.setAttribute('aria-valuetext', cnt + ' من ' + LESSONS.length + ' درس'); pb.querySelector('i').style.width = (cnt / LESSONS.length * 100).toFixed(1) + '%'; var pm = pb.nextElementSibling; if (pm) pm.textContent = 'خلّصت ' + cnt + ' من ' + LESSONS.length + ' درس في «احترف نظام الماك»'; }
     } else {   // طالب جديد ما خلّص شي: نبدأ من الدرس الأول بدل أرقام النموذج
       var h1 = document.querySelector('.dash-head h1'); if (h1) h1.innerHTML = 'نبدأ من <span class="mark">الدرس الأول</span>.';
@@ -531,4 +602,30 @@
       document.querySelectorAll('.sec-status li').forEach(function (li, i) { li.className = i === 0 ? 'now' : ''; var sm = li.querySelector('small'); if (i === 0 && sm) sm.textContent = 'ابدأ هنا'; if (li.querySelector('.ic') && !li.querySelector('.ic').classList.contains('num')) { var ic = li.querySelector('.ic'); ic.className = 'ic num'; ic.textContent = i + 1; if (sm && i) { var secL = LESSONS.filter(function (x) { return x.s === i + 1; }); sm.className = 'num'; sm.textContent = Math.floor(secL.reduce(function (a, x) { return a + x.d; }, 0) / 60) + ':' + String(secL.reduce(function (a, x) { return a + x.d; }, 0) % 60).padStart(2, '0'); } } });
     }
   }
+})();
+
+/* سلايدر الألوان: قيمة المنزلق = مكان الخط؛ يمين الخط أبيض وأسود */
+(function () {
+  document.querySelectorAll('.ba').forEach(function (ba) {
+    var r = ba.querySelector('.ba-range'); if (!r) return;
+    var set = function () { ba.style.setProperty('--p', r.value + '%'); };
+    r.addEventListener('input', set); set();
+  });
+})();
+/* صورة تتكبر مع التمرير (data-grow): تبدأ أصغر وتوصل لحجمها الكامل لما توصل نص الشاشة */
+(function () {
+  var gs = document.querySelectorAll('[data-grow]'); if (!gs.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var busy = false;
+  function f() {
+    busy = false; var vh = window.innerHeight;
+    gs.forEach(function (g) {
+      var r = g.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 2) return;
+      var p = Math.min(1, Math.max(0, (vh - r.top) / (vh * 0.75)));
+      p = 1 - Math.pow(1 - p, 2);
+      g.style.setProperty('--g', (0.72 + 0.28 * p).toFixed(4));
+    });
+  }
+  function q() { if (!busy) { busy = true; requestAnimationFrame(f); } }
+  window.addEventListener('scroll', q, { passive: true }); window.addEventListener('resize', q); f();
 })();
