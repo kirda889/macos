@@ -99,7 +99,12 @@
   /* ---- course page: mobile buy bar appears after the hero CTA scrolls away ---- */
   var bar = document.querySelector('.buy-bar');
   var anchor = document.querySelector('[data-buybar-anchor]');
-  if (bar && anchor && 'IntersectionObserver' in window) {
+  var hsOver = document.querySelector('[data-hstack-over]');
+  if (bar && anchor && hsOver) {
+    /* الهيرو مثبّت والقسم اللي بعده يركب فوقه: الزر «مغطّى» لما يوصله القسم */
+    var bbTick = false, bbUpd = function () { bbTick = false; var a = anchor.getBoundingClientRect(), o = hsOver.getBoundingClientRect(); bar.classList.toggle('show', a.bottom < 56 || o.top < a.top); };
+    addEventListener('scroll', function () { if (!bbTick) { bbTick = true; requestAnimationFrame(bbUpd); } }, { passive: true }); bbUpd();
+  } else if (bar && anchor && 'IntersectionObserver' in window) {
     new IntersectionObserver(function (en) { var e = en[en.length - 1]; bar.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0); }).observe(anchor);
   } else if (bar) { bar.classList.add('show'); }
 
@@ -684,4 +689,26 @@
   });
   addEventListener('scroll', function () { if (!mini && !P.t && !down && Math.abs(scrollY - y0) > 24) setMini(true); place(); }, { passive: true });
   addEventListener('resize', place); place();
+})();
+
+/* ---- فاينال كت: الهيرو يثبت والدرس المجاني يركب فوقه (نفس حركة واجهة الماك، 2026-12-15) ----
+   الهيرو يعتم (مربّع التقدم × 0.75) وخلفيته تطلع 6% لفوق، والقسم اللي فوقه يكبر من 0.94 وزواياه تنفرد لما يستقر. */
+(function () {
+  var st = document.querySelector('[data-hstack]'); if (!st) return;
+  var hero = st.querySelector('[data-hstack-hero]'), over = st.querySelector('[data-hstack-over]'); if (!hero || !over) return;
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches, HEAD = 56, tick = false, vh = innerHeight;
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function size() { vh = innerHeight; hero.style.setProperty('--hs-top', Math.min(HEAD, vh - hero.offsetHeight) + 'px'); frame(); }
+  function frame() {
+    tick = false; if (RM) return;
+    var h = hero.offsetHeight, o = over.getBoundingClientRect();
+    var hp = clamp((h + HEAD - o.top) / h);            /* 0 قبل ما يبدأ الغطاء، 1 لما يتغطى الهيرو كامل */
+    hero.style.setProperty('--hd', (hp * hp * .75).toFixed(3));
+    hero.style.setProperty('--hv', (hp * 6).toFixed(2) + '%');
+    var op = clamp((vh - o.top) / (vh * .7));           /* القسم الراكب: يكبر ويستقر */
+    over.style.setProperty('--os', (.94 + .06 * op).toFixed(4));
+    over.style.setProperty('--or', Math.round(28 * (1 - op)) + 'px');
+  }
+  addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
+  addEventListener('resize', size); size();
 })();

@@ -22,7 +22,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark';if(t==='light')document.querySelector('meta[name=theme-color]').content='#F5F5F7'})();</script>
 <link rel="preload" href="assets/fonts/Beiruti-200-arabic-92e9c9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic-6fbb1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=6781b0722a">
+<link rel="stylesheet" href="assets/css/site.css?v=8d25576b82">
 </head>
 <body class="has-buybar">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-allow-scroll>
@@ -52,7 +52,8 @@
   <nav class="menu-sheet" id="menu-sheet" aria-label="القائمة"><a href="index.html">الرئيسية</a><a href="course.html">دورة الماك</a><a href="fcp.html">فاينال كت</a><a href="dashboard.html">دخول الطلاب</a></nav>
 </header>
 <main id="main">
-  <section class="c-hero c-hero--bg" aria-labelledby="c-title">
+  <div class="hstack" data-hstack>
+  <section class="c-hero c-hero--bg" data-hstack-hero aria-labelledby="c-title">
     <div class="c-hero-bg" aria-hidden="true"></div>
     <div class="wrap c-hero-in">
       <div>
@@ -67,6 +68,7 @@
     </div>
   </section>
 
+  <div class="hstack-over" data-hstack-over>
   <div class="wrap">
     <section class="c-sec c-film-sec" aria-labelledby="film-title" id="try">
       <div class="film-grid">
@@ -85,6 +87,11 @@
         </div>
       </div>
     </section>
+  </div>
+  </div>
+  </div>
+
+  <div class="wrap">
 
 
 
@@ -253,6 +260,6 @@
     <p>© 2026 يوسف الشمراني</p>
   </div>
 </footer>
-<script src="assets/js/app.js?v=423c2f0bc6" defer></script>
+<script src="assets/js/app.js?v=a61338d26e" defer></script>
 </body>
 </html>

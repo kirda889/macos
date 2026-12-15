@@ -688,3 +688,20 @@ div#mysr input:focus { outline: none; box-shadow: 0 0 0 3px rgba(255, 225, 77, .
   .teacher-grid { grid-template-columns: 1fr; }
   .teacher-photo { max-width: 300px; }
 }
+
+/* ---------- فاينال كت: الهيرو يثبت والقسم اللي بعده يركب فوقه (2026-12-15) ---------- */
+.hstack { position: relative; }
+.hstack > .c-hero { position: sticky; top: var(--hs-top, 56px); z-index: 0; }
+.hstack > .c-hero .c-hero-bg { transform: translate3d(0, calc(-1 * var(--hv, 0%)), 0) scale(1.16); will-change: transform; }
+.hstack > .c-hero::after { content: ""; position: absolute; inset: 0; z-index: 2; background: #000; opacity: var(--hd, 0); pointer-events: none; }
+.hstack-over { position: relative; z-index: 1; background: var(--black); border-radius: var(--or, 28px) var(--or, 28px) 0 0; box-shadow: 0 -24px 60px rgba(0, 0, 0, .55); border-top: 1px solid rgba(255, 255, 255, .08); }
+.hstack-over > .wrap { transform: scale(var(--os, 1)); transform-origin: 50% 0; }
+.hstack-over .c-film-sec { padding-top: clamp(56px, 7vw, 96px); padding-bottom: 8px; }
+@media (min-width: 900px) { .hstack-over { min-height: calc(100svh - 56px); display: grid; align-content: center; } }
+[data-theme="light"] .hstack-over { background: var(--light-bg); border-top-color: rgba(0, 0, 0, .06); box-shadow: 0 -24px 60px rgba(0, 0, 0, .35); }
+@media (prefers-reduced-motion: reduce) {
+  .hstack > .c-hero { position: relative; top: 0; }
+  .hstack > .c-hero .c-hero-bg { transform: none; }
+  .hstack-over { border-radius: 0; box-shadow: none; }
+  .hstack-over > .wrap { transform: none; }
+}
