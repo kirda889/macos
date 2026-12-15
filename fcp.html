@@ -22,7 +22,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark';if(t==='light')document.querySelector('meta[name=theme-color]').content='#F5F5F7'})();</script>
 <link rel="preload" href="assets/fonts/Beiruti-200-arabic-92e9c9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic-6fbb1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=59db2e735d">
+<link rel="stylesheet" href="assets/css/site.css?v=83c4e8c841">
 </head>
 <body class="has-buybar">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-allow-scroll>
@@ -80,17 +80,22 @@
           <video controls preload="none" playsinline poster="assets/img/fcp/lesson-01-960.jpg" width="960" height="540" aria-describedby="intro-desc" data-hls="https://fcp-videos.yousefalshamrani.workers.dev/01/r2/master.m3u8"></video>
         </figure>
         <div class="film-info">
-          <p class="kicker rv">جرّب قبل ما تشتري · <span class="num">5:24</span></p>
-          <h2 class="h2 rv" id="film-title">الدرس الأول كامل مجاناً</h2>
-          <p class="lede rv" id="intro-desc">تشوف فيه الفيلم اللي بتركّبه في القسم الأساسي من لقطات خام، وتجهّز ملفات التدريب اللي تنزل مع الدورة.</p>
+          <h2 class="h2 rv" id="film-title">الدرس الأول مجاناً</h2>
+          <p class="lede rv film-sub" id="intro-desc">تشوف فيه الفيلم اللي بنبدأ نمنتجه.</p>
           <ul class="dots">
             <li class="rv">مقصوص على إيقاع الموسيقى، واللقطة القوية على الضربة</li>
             <li class="rv">فيه عناوين، وصورة داخل صورة، ومؤثرات صوتية</li>
             <li class="rv">تصدّره في الآخر وتنشره</li>
           </ul>
-          <p class="get-fcp rv">ما عندك فاينال كت؟ نزّله من أبل وجرّبه مجاناً <span class="num">30</span> يوم: <a class="link" href="https://www.apple.com/sa-ar/final-cut-pro/" target="_blank" rel="noopener">صفحة فاينال كت في موقع أبل</a>. الاشتراك يتجدد تلقائياً، فألغه قبل نهاية التجربة إذا ما تبي تكمّل.</p>
+          <p class="get-fcp rv">ما عندك <bdi>Final Cut Pro</bdi>؟ نزّلوه من آبل وجرّبوه مجاناً <span class="num">30</span> يوم<br><a class="link" href="https://www.apple.com/sa-ar/final-cut-pro/" target="_blank" rel="noopener">صفحة <bdi>Final Cut Pro</bdi> في موقع آبل</a></p>
         </div>
       </div>
+    </section>
+
+    <section class="c-sec c-laptop" aria-label="واجهة فاينال كت برو">
+      <figure class="grow laptop-fig" data-grow>
+        <img src="assets/img/fcp/laptop-fcp.jpg" srcset="assets/img/fcp/laptop-fcp-800.jpg 800w, assets/img/fcp/laptop-fcp.jpg 1340w" sizes="(max-width: 899px) 100vw, 1100px" width="1340" height="800" loading="lazy" decoding="async" alt="لابتوب مفتوح عليه فاينال كت برو: صورة ببغاء في العارض، وموجة الإضاءة، والخط الزمني">
+      </figure>
     </section>
 
     <section class="c-sec duo" aria-label="قبل ما تتردد">
@@ -114,15 +119,7 @@
           <input class="ba-range" type="range" min="0" max="100" value="50" dir="ltr" aria-label="اسحب يسار للأبيض والأسود، ويمين للألوان كاملة">
         </div>
       </figure>
-      <ul class="dots color-list">
-        <li class="rv">توازن الأبيض: ترجّع الأبيض أبيض، والبشرة بلونها الطبيعي</li>
-        <li class="rv">النطاق الديناميكي: تضبط الأسود والأبيض بدون ما تضيع التفاصيل</li>
-        <li class="rv">عجلات الألوان والمنحنيات، وتقرأ العارض بدل ما تعتمد على عينك</li>
-        <li class="rv">تحوّل لقطات اللوق لألوان طبيعية بجدول الألوان</li>
-        <li class="rv">تنقذ لقطة إضاءتها عالية</li>
-        <li class="rv">تطابق الألوان بين اللقطات، فيطلع الفيلم كله بنفس الإحساس</li>
-        <li class="rv">تعدّل جزء من الصورة بالأقنعة، وتطلع ستايلك الخاص</li>
-      </ul>
+      <p class="color-line rv">من اللون الرمادي في تصوير اللوق (<bdi>LOG</bdi>)، إلى ألوان طبيعية.</p>
     </section>
 
     <section class="c-sec c-muted" aria-labelledby="muted-title">
@@ -151,7 +148,7 @@
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-cuts.jpg" srcset="assets/img/fcp/thumb-cuts.jpg 640w, assets/img/fcp/thumb-cuts-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">6:16</span></span><b><span class="n num">03</span>القص وترتيب اللقطات</b><small>تقص بالاختصار، وتحذف الزايد، وترتب المشاهد</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-cuts.jpg" srcset="assets/img/fcp/thumb-cuts.jpg 640w, assets/img/fcp/thumb-cuts-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">7:24</span></span><b><span class="n num">04</span>الموسيقى والقص على الإيقاع</b><small>كل لقطة تبدأ مع ضربة في الموسيقى</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-cuts.jpg" srcset="assets/img/fcp/thumb-cuts.jpg 640w, assets/img/fcp/thumb-cuts-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">4:48</span></span><b><span class="n num">05</span>لقطة الحركة على ضربة الموسيقى</b><small>تركّب لقطة سريعة في مكانها من الإيقاع</small></div></li>
-          <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-learn.jpg" srcset="assets/img/fcp/thumb-learn.jpg 640w, assets/img/fcp/thumb-learn-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">6:23</span></span><b><span class="n num">06</span>العناوين</b><small>عنوان للمكان من القوالب الجاهزة، وتعديله</small></div></li>
+          <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-titles.jpg" srcset="assets/img/fcp/thumb-titles.jpg 640w, assets/img/fcp/thumb-titles-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">6:23</span></span><b><span class="n num">06</span>العناوين</b><small>عنوان للمكان من القوالب الجاهزة، وتعديله</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-learn.jpg" srcset="assets/img/fcp/thumb-learn.jpg 640w, assets/img/fcp/thumb-learn-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">3:55</span></span><b><span class="n num">07</span>صورة داخل صورة، دائرية ومربعة</b><small>تحط وجهك فوق الشرح، وتحرّكه وتغيّر شكله</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-learn.jpg" srcset="assets/img/fcp/thumb-learn.jpg 640w, assets/img/fcp/thumb-learn-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">5:05</span></span><b><span class="n num">08</span>المؤثرات الصوتية</b><small>مؤثرات فاينال كت الجاهزة، ووين تحطها</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-learn.jpg" srcset="assets/img/fcp/thumb-learn.jpg 640w, assets/img/fcp/thumb-learn-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">2:48</span></span><b><span class="n num">09</span>التصدير والمشاركة</b><small>إعدادات التصدير الصحيحة ليوتيوب وللجهاز</small></div></li>
@@ -168,7 +165,7 @@
         <ol class="lessons">
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/lesson-13.jpg" srcset="assets/img/fcp/lesson-13.jpg 640w, assets/img/fcp/lesson-13-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">5:12</span></span><b><span class="n num">13</span>منهجية تصحيح الألوان وتجهيز العارض</b><small>الخطوات الأربع بالترتيب، وتجهيز العارض وعجلات الألوان</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/lesson-14.jpg" srcset="assets/img/fcp/lesson-14.jpg 640w, assets/img/fcp/lesson-14-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">7:44</span></span><b><span class="n num">14</span>النطاق الديناميكي وتوازن الأبيض ولون البشرة</b><small>تضبط الإضاءة والظلال، وتوازن الأبيض، وتعدّل لون البشرة</small></div></li>
-          <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/lesson-15.jpg" srcset="assets/img/fcp/lesson-15.jpg 640w, assets/img/fcp/lesson-15-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">7:59</span></span><b><span class="n num">15</span>عجلات الألوان وقراءة العارض</b><small>تقرأ ألوان الصورة قبل ما تعدّلها</small></div></li>
+          <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/thumb-wheels.jpg" srcset="assets/img/fcp/thumb-wheels.jpg 640w, assets/img/fcp/thumb-wheels-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">7:59</span></span><b><span class="n num">15</span>عجلات الألوان وقراءة العارض</b><small>تقرأ ألوان الصورة قبل ما تعدّلها</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/lesson-16.jpg" srcset="assets/img/fcp/lesson-16.jpg 640w, assets/img/fcp/lesson-16-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">6:42</span></span><b><span class="n num">16</span>لقطة اللوق، التسوية يدوياً مع قناع البشرة</b><small>تفك ألوان لقطة اللوق المضغوطة، وتعدّل البشرة بقناع</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/lesson-17.jpg" srcset="assets/img/fcp/lesson-17.jpg 640w, assets/img/fcp/lesson-17-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">2:28</span></span><b><span class="n num">17</span>تحويل اللوق بجدول الألوان</b><small>تحوّل اللوق للألوان العادية بجدول جاهز، وتكمل عليه</small></div></li>
           <li><div class="lesson-tile"><span class="thumb"><img src="assets/img/fcp/lesson-18.jpg" srcset="assets/img/fcp/lesson-18.jpg 640w, assets/img/fcp/lesson-18-960.jpg 960w" sizes="(min-width: 768px) 300px, 90vw" width="640" height="360" loading="lazy" alt=""><span class="dur num">6:48</span></span><b><span class="n num">18</span>منحنيات الألوان على لقطة ثانية</b><small>تصلّح لقطة فيها زرقة قوية بمنحنيات الألوان</small></div></li>
@@ -236,6 +233,6 @@
     <p>© 2026 يوسف الشمراني</p>
   </div>
 </footer>
-<script src="assets/js/app.js?v=1aeb08eb98" defer></script>
+<script src="assets/js/app.js?v=86c78accec" defer></script>
 </body>
 </html>

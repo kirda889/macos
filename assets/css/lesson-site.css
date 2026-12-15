@@ -646,3 +646,16 @@ div#mysr input:focus { outline: none; box-shadow: 0 0 0 3px rgba(255, 225, 77, .
 .ba-range::-webkit-slider-thumb { -webkit-appearance: none; width: 44px; height: 100vh; }
 .ba-range::-moz-range-thumb { width: 44px; height: 100vh; border: 0; }
 .ba-range:focus-visible + .ba-line i, .ba:has(.ba-range:focus-visible) .ba-line i { outline: 3px solid #FFE03A; outline-offset: 3px; }
+/* الدرس المجاني: زوايا مدورة ثابتة في سفاري (الفيديو يرسم زوايا حادة بدون قص من الحاوية) */
+.c-film-sec .c-film { border-radius: 22px; overflow: hidden; isolation: isolate; -webkit-mask-image: -webkit-radial-gradient(white, black); box-shadow: 0 40px 100px rgba(0, 0, 0, .45); }
+.c-film-sec .c-film video { display: block; box-shadow: none; }
+[data-theme="light"] .c-film-sec .c-film { box-shadow: 0 30px 70px rgba(0, 0, 0, .18); }
+.c-film-sec .film-sub { margin: 12px 0 22px; color: var(--sub); }
+.get-fcp { color: var(--sub); }
+.get-fcp .link { display: inline-block; margin-top: 6px; }
+/* صورة اللابتوب */
+.laptop-fig { background: #000; }
+.c-laptop { padding-top: 0; }
+/* سطر الألوان تحت السلايدر */
+.color-line { margin: 28px auto 0; max-width: 34em; text-align: center; font-size: clamp(18px, 2.2vw, 22px); line-height: 1.7; color: var(--sub); }
+@media (max-width: 899px) { .c-film-sec .c-film { border-radius: 0; -webkit-mask-image: none; box-shadow: none; } }
