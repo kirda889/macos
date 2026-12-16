@@ -572,7 +572,18 @@
     };
     if ('IntersectionObserver' in window) new IntersectionObserver(function (es, o) { if (es.some(function (e) { return e.isIntersecting; })) { go(); o.disconnect(); } }, { rootMargin: '400px 0px' }).observe(v);
     else go();
-    v.addEventListener('play', go);
+    v.addEventListener('play', go); v._hlsGo = go;
+  });
+
+  /* ---- فاينال كت: الدرس المجاني صورة اللابتوب، وبالضغط يتبدّل للفيديو ويشتغل (2026-12-16) ---- */
+  document.querySelectorAll('[data-lap]').forEach(function (f) {
+    var b = f.querySelector('.lap-play'), v = f.querySelector('video'); if (!b || !v) return;
+    b.addEventListener('click', function () {
+      f.classList.add('is-playing'); v.hidden = false;
+      if (v._hlsGo) v._hlsGo();
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      v.focus({ preventScroll: true });
+    });
   });
 
   /* ---- لوحتك: بطاقة «كمّل» تتبع تقدّم الطالب الفعلي وصورة الدرس المصغرة ---- */

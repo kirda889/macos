@@ -340,3 +340,8 @@ html[data-theme="light"], [data-theme="light"] body { background: var(--light-bg
   .menu-sheet a { display: flex; align-items: center; min-height: 52px; padding-inline: var(--gut); text-decoration: none; font-size: 17px; border-bottom: 1px solid var(--line); }
   [data-theme="light"] .menu-sheet a, body.on-light .menu-sheet a, [data-theme="light"] .menu-sheet.open, body.on-light .menu-sheet.open { border-color: rgba(0, 0, 0, .08); }
 }
+
+/* 2026-12-16: أيقونات الدورتين في القائمة */
+.nav-ico { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; margin-inline-end: 6px; opacity: .85; }
+.bar-nav a { display: inline-flex; align-items: center; }
+.menu-sheet .nav-ico { width: 20px; height: 20px; margin-inline-end: 10px; }

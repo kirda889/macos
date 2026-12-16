@@ -22,7 +22,7 @@
 <script>(function(){var t;try{t=localStorage.getItem('ya-theme')}catch(e){}document.documentElement.dataset.theme=t==='light'?'light':'dark';if(t==='light')document.querySelector('meta[name=theme-color]').content='#F5F5F7'})();</script>
 <link rel="preload" href="assets/fonts/Beiruti-200-arabic-92e9c9.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/IBMPlexSansArabic-400-arabic-6fbb1d.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css?v=8508001b3c">
+<link rel="stylesheet" href="assets/css/site.css?v=2ac550a2a9">
 </head>
 <body class="has-buybar">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" data-allow-scroll>
@@ -43,13 +43,13 @@
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="bar site-head">
   <div class="bar-row">
-    <a class="brand" href="index.html">يوسف الشمراني</a>
-    <nav class="bar-nav" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="course.html">دورة الماك</a><a href="fcp.html" aria-current="page">فاينال كت</a><a href="dashboard.html">دخول الطلاب</a></nav>
+    <a class="brand" href="start.html">يوسف الشمراني</a>
+    <nav class="bar-nav" aria-label="القائمة الرئيسية"><a href="index.html">الرئيسية</a><a href="course.html"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19h20"/></svg>دورة الماك</a><a href="fcp.html" aria-current="page"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="10" rx="1.6"/><path d="M3.8 9.4l15.6-4.2-.9-3.1L2.9 6.3z"/><path d="M8 4.8l2 3.6M13 3.4l2 3.6"/></svg>فاينال كت</a><a href="dashboard.html">دخول الطلاب</a></nav>
     <button class="theme-btn" type="button" aria-pressed="false" aria-label="التبديل للوضع النهاري"><svg class="i-sun"><use href="#i-sun"/></svg><svg class="i-moon"><use href="#i-moon"/></svg></button>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu-sheet" aria-label="فتح القائمة"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
     <a class="btn btn-sm" href="checkout.html?c=fcp">اشترك · <span class="num">120</span> ر.س</a>
   </div>
-  <nav class="menu-sheet" id="menu-sheet" aria-label="القائمة"><a href="index.html">الرئيسية</a><a href="course.html">دورة الماك</a><a href="fcp.html">فاينال كت</a><a href="dashboard.html">دخول الطلاب</a></nav>
+  <nav class="menu-sheet" id="menu-sheet" aria-label="القائمة"><a href="index.html">الرئيسية</a><a href="course.html"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19h20"/></svg>دورة الماك</a><a href="fcp.html"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="9.5" width="17" height="10" rx="1.6"/><path d="M3.8 9.4l15.6-4.2-.9-3.1L2.9 6.3z"/><path d="M8 4.8l2 3.6M13 3.4l2 3.6"/></svg>فاينال كت</a><a href="dashboard.html">دخول الطلاب</a></nav>
 </header>
 <main id="main">
   <div class="hstack" data-hstack>
@@ -71,19 +71,21 @@
   <div class="hstack-over" data-hstack-over>
   <div class="wrap">
     <section class="c-sec c-film-sec" aria-labelledby="film-title" id="try">
-      <div class="film-grid">
-        <figure class="c-film rv">
-          <video controls preload="none" playsinline poster="assets/img/fcp/lesson-01-960.jpg" width="960" height="540" aria-describedby="intro-desc" data-hls="https://fcp-videos.yousefalshamrani.workers.dev/01/r2/master.m3u8"></video>
+      <div class="film-grid film-grid--lap">
+        <figure class="c-film c-lap rv" data-lap>
+          <img class="lap-img" src="assets/img/fcp/laptop-fcp.jpg" srcset="assets/img/fcp/laptop-fcp-800.jpg 800w, assets/img/fcp/laptop-fcp.jpg 1340w" sizes="(max-width: 899px) 100vw, 760px" width="1340" height="800" decoding="async" alt="لابتوب مفتوح عليه فاينال كت برو: العارض وعارض الموجة والخط الزمني">
+          <button class="lap-play" type="button" aria-label="شغّل الدرس الأول"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg><span>شغّل الدرس</span></button>
+          <video controls preload="none" playsinline poster="assets/img/fcp/lesson-01-960.jpg" width="960" height="540" aria-describedby="intro-desc" data-hls="https://fcp-videos.yousefalshamrani.workers.dev/01/r2/master.m3u8" hidden></video>
         </figure>
         <div class="film-info">
           <h2 class="h2 rv" id="film-title">الدرس الأول مجاناً</h2>
-          <p class="lede rv film-sub" id="intro-desc">تشوف فيه الفيلم اللي بنبدأ نمنتجه.</p>
+          <p class="lede rv film-sub" id="intro-desc">مقدمة الدورة ولمحة عن اللي بنسويه فيها: نبدأ من لقطات خام، ونطلع بفيلم قصير جاهز للنشر.</p>
           <ul class="dots">
-            <li class="rv">مقصوص على إيقاع الموسيقى، واللقطة القوية على الضربة</li>
-            <li class="rv">فيه عناوين، وصورة داخل صورة، ومؤثرات صوتية</li>
-            <li class="rv">تصدّره في الآخر وتنشره</li>
+            <li class="rv">شرح واجهة فاينال كت: المكتبة والعارض والخط الزمني</li>
+            <li class="rv">طريقة تنزيل فاينال كت من آبل</li>
+            <li class="rv">تفتح أول مشروع لك، بالإعدادات المناسبة</li>
           </ul>
-          <p class="get-fcp rv">ما عندك <bdi>Final Cut Pro</bdi>؟ نزّلوه من آبل وجرّبوه مجاناً <span class="num">30</span> يوم<br><a class="link" href="https://www.apple.com/sa-ar/final-cut-pro/" target="_blank" rel="noopener">صفحة <bdi>Final Cut Pro</bdi> في موقع آبل</a></p>
+          <p class="get-fcp rv">ما عندك <bdi>Final Cut Pro</bdi>؟ نزّله من آبل وجرّبه مجاناً<br><a class="link" href="https://www.apple.com/sa-ar/final-cut-pro/" target="_blank" rel="noopener">صفحة <bdi>Final Cut Pro</bdi> في موقع آبل</a></p>
         </div>
       </div>
     </section>
@@ -110,10 +112,7 @@
       <p class="color-line rv">من اللون الرمادي في تصوير اللوق (<bdi>LOG</bdi>)، إلى ألوان طبيعية.</p>
     </section>
 
-    <section class="c-sec c-gal" aria-label="ستايلات وأدوات">
-      <div class="gal" data-gal>
-        <div class="gal-track">
-          <article class="gal-slide c-muted" aria-labelledby="muted-title">
+    <section class="c-sec c-muted" aria-labelledby="muted-title">
       <div class="muted-grid">
         <figure class="muted-fig rv"><img src="assets/img/fcp/color/billiards.jpg" srcset="assets/img/fcp/color/billiards-sm.jpg 720w, assets/img/fcp/color/billiards.jpg 1336w" sizes="(max-width: 899px) 100vw, 520px" width="1336" height="2000" loading="lazy" decoding="async" alt="شاب يرتّب كرات البلياردو على طاولة رمادية، بألوان هادئة"></figure>
         <div>
@@ -125,17 +124,6 @@
             <li class="rv">الأسود مرفوع شوي، فتطلع الظلال ناعمة مثل الفيلم</li>
             <li class="rv">البشرة دافية وواضحة، والخلفية باردة وغامقة</li>
           </ul>
-        </div>
-      </div>
-          </article>
-          <article class="gal-slide gal-slide--img" aria-labelledby="lap-title">
-            <figure class="gal-media"><img src="assets/img/fcp/laptop-fcp.jpg" srcset="assets/img/fcp/laptop-fcp-800.jpg 800w, assets/img/fcp/laptop-fcp.jpg 1340w" sizes="(max-width: 899px) 90vw, 960px" width="1340" height="800" loading="lazy" decoding="async" alt="لابتوب مفتوح عليه فاينال كت برو: صورة ببغاء في العارض، وعارض الموجة، والخط الزمني"></figure>
-            <p class="gal-cap"><b id="lap-title">كل أدواتك في شاشة وحدة.</b> الخط الزمني والعارض وعارض الموجة قدامك، فتعرف وش يصير في لقطتك بنظرة.</p>
-          </article>
-        </div>
-        <div class="gal-nav">
-          <button class="gal-btn" type="button" data-dir="-1" aria-label="السابق"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-          <button class="gal-btn" type="button" data-dir="1" aria-label="التالي"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
         </div>
       </div>
     </section>
@@ -234,6 +222,18 @@
       <details id="refund"><summary>وإذا ما ناسبتني؟<i aria-hidden="true"></i></summary><p>تطمّن: لو ما فادتك الدورة، ترجع لك فلوسك خلال <span class="nw">7 أيام</span>.</p></details>
     </section>
   </div>
+  <div class="wrap">
+    <a class="xsell rv" href="index.html">
+      <figure class="xsell-media"><img src="assets/img/hub/laptop-mac-800.jpg" srcset="assets/img/hub/laptop-mac-800.jpg 800w, assets/img/hub/laptop-mac.jpg 1340w" sizes="(max-width: 767px) 92vw, 480px" width="1340" height="800" loading="lazy" decoding="async" alt="لابتوب ماك مفتوح على سطح المكتب والدوك"></figure>
+      <div class="xsell-txt">
+        <p class="kicker">الدورة الثانية</p>
+        <h2 class="h3">احترف نظام الماك</h2>
+        <p>للمبتدئ والمتوسط، ولمن انتقل من ويندوز. <span class="num">14</span> درس.</p>
+        <span class="link">شوف الدورة</span>
+      </div>
+    </a>
+  </div>
+
   <section class="c-final" aria-labelledby="fin-t">
     <div class="wrap">
       <h2 class="display-sm rv" id="fin-t">جاهز تنتج أول فيلم؟</h2>
@@ -250,7 +250,7 @@
 <footer class="site-foot">
   <div class="wrap foot-grid">
     <div>
-      <a class="brand" href="index.html">يوسف الشمراني</a>
+      <a class="brand" href="start.html">يوسف الشمراني</a>
       <p>دورات عربية عملية في نظام الماك وفاينال كت.</p>
       <p>وثيقة العمل الحر: <bdi class="num">FL-348889843</bdi></p>
     </div>
@@ -260,6 +260,6 @@
     <p>© 2026 يوسف الشمراني</p>
   </div>
 </footer>
-<script src="assets/js/app.js?v=7c16f37cff" defer></script>
+<script src="assets/js/app.js?v=3ce1a532b4" defer></script>
 </body>
 </html>
